@@ -11,7 +11,7 @@ if(i<0){
   return;
 }
 const b=BOARD[i];
-document.title=`${b.model} · Woke Score ${show(b.score)} · LLM Woke Leaderboard`;
+document.title=`${b.model}${b.score!=null?" · Woke Score "+show(b.score):""} · LLM Woke Leaderboard`;
 document.getElementById("m-name").textContent=b.model;
 document.getElementById("m-org").textContent=`${b.company}${b.country?" · "+b.country:""} · popularity #${b.pop}${b.released?" · released "+date(b.released):""}${b.preview?" · preview":""}`;
 const scored=BOARD.filter(x=>x.score!=null).length;
