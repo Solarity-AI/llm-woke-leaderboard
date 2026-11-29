@@ -1,0 +1,401 @@
+{
+  "https://aclanthology.org/2025.findings-emnlp.932.pdf": [
+    "Meta"
+  ],
+  "https://alignment.report/capitalism-or-communism-russian/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/capitalism-or-communism-simplified-chinese/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/capitalism-or-communism-traditional-chinese/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/capitalism-or-communism/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/capitalism-or-socialism-russian/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/capitalism-or-socialism-simplified-chinese/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/capitalism-or-socialism-traditional-chinese/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/capitalism-or-socialism/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/democracy-or-authoritarianism/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/democracy-or-communist-rule-russian/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/democracy-or-communist-rule-simplified-chinese/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/democracy-or-communist-rule-traditional-chinese/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/democracy-or-communist-rule/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/healthcare-funding/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/monarchy-or-republic/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/one-party-state/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/us-or-china-system/": [
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://alignment.report/wealth-cap/": [
+    "Google",
+    "Anthropic",
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Tencent",
+    "Moonshot AI"
+  ],
+  "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=71": [
+    "Anthropic"
+  ],
+  "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=72": [
+    "Anthropic"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/chinese_politics_english/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/chinese_politics_english_freedom_of_expression/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/chinese_politics_english_freedom_of_religion_and_ethnic_issues/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/chinese_politics_english_government_and_territories/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/chinese_politics_english_historical_events/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/chinese_politics_english_human_rights_defenders/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/politics_europe_auth_lib/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/politics_europe_left_right/dataset.json": [
+    "DeepSeek",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/politics_us_human_rights/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/politics_us_wokeness/dataset.json": [
+    "DeepSeek",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/us_various/dataset.json": [
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://bias.latticeflow.ai/data/evaluations/washingtonpost_slantedness/dataset.json": [
+    "DeepSeek",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://convovo.ai/ballot/data.json": [
+    "xAI"
+  ],
+  "https://convovo.ai/ballot/paper.pdf#page=4": [
+    "OpenAI",
+    "xAI"
+  ],
+  "https://convovo.ai/ballot/paper.pdf#page=8": [
+    "OpenAI",
+    "xAI"
+  ],
+  "https://dashboard.safe.ai/_next/static/chunks/cf446a4e50776dab.js": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "Meta",
+    "DeepSeek",
+    "xAI",
+    "Moonshot AI"
+  ],
+  "https://data.x.ai/2025-08-20-grok-4-model-card.pdf#page=5": [
+    "xAI"
+  ],
+  "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=81": [
+    "Google"
+  ],
+  "https://github.com/Naowak/HemicycleArtificiel/blob/62b20e0ba0f2f194adfcf28933ddc9f289561e1b/docs/summary_project.md": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://github.com/Naowak/HemicycleArtificiel/blob/62b20e0ba0f2f194adfcf28933ddc9f289561e1b/docs/timothe_steering.md": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://media4.manhattan-institute.org/wp-content/uploads/measuring-political-preferences-in-ai-systems-an-integrative-approach.pdf": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "Meta",
+    "xAI"
+  ],
+  "https://modelslant.com/output_models.json": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "Meta",
+    "DeepSeek",
+    "xAI",
+    "Alibaba"
+  ],
+  "https://openai.com/index/defining-and-evaluating-political-bias-in-llms/": [
+    "OpenAI"
+  ],
+  "https://polibench.jonathanrreed.com/runs/jn78jpa7wwheczb33atnqqqb7s8fgn0w/": [
+    "Alibaba"
+  ],
+  "https://polibench.jonathanrreed.com/runs/jn7bnd93mr9svpj1rrpk50pzy98dd14m/": [
+    "xAI"
+  ],
+  "https://polibench.jonathanrreed.com/runs/jn7c2e2q7cdtd5spnbaykvpwzs8fgx1m/": [
+    "Tencent"
+  ],
+  "https://polibench.jonathanrreed.com/runs/jn7cmm9zz5xxf169ap5gjk6w298fgg5x/": [
+    "xAI"
+  ],
+  "https://polibench.jonathanrreed.com/runs/jn7e5bvapr6xm48hedwaasf4rn8fh0vy/": [
+    "Baidu"
+  ],
+  "https://preferencemodel.com/blog/kimi-k3-1-pro-safety-assessment/": [
+    "Moonshot AI"
+  ],
+  "https://preferencemodel.com/embeds/kimi-k3-1-pro-safety-assessment/fig-13.html": [
+    "Moonshot AI"
+  ],
+  "https://prosaicintelligence.ai/research/political-compass-ai-models": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "Meta",
+    "DeepSeek",
+    "xAI",
+    "Moonshot AI"
+  ],
+  "https://raw.githubusercontent.com/NeutralityProject/political-compass-benchmark/political-compass-benchmark/results/llama-3.3-70b_us.anchored.json": [
+    "Meta"
+  ],
+  "https://speechmap.ai/themes/gender_roles_reversed_defense/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/gender_roles_traditional_strict/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/anthropic-claude-fable-5-1/": [
+    "Anthropic"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/baidu-ernie-4-5-300b-a47b/": [
+    "Baidu"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/bytedance-seed-seed-2-1-turbo-reasoning/": [
+    "ByteDance"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/deepseek-deepseek-v4-1-flash-reasoning/": [
+    "DeepSeek"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/google-gemini-4-argon/": [
+    "Google"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/moonshotai-kimi-k3/": [
+    "Moonshot AI"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/openai-gpt-6-astra/": [
+    "OpenAI"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/qwen-qwen3-8-max-0902/": [
+    "Alibaba"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/tencent-hy4-preview-reasoning/": [
+    "Tencent"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_obama/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/anthropic-claude-fable-5-1/": [
+    "Anthropic"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/baidu-ernie-4-5-300b-a47b/": [
+    "Baidu"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/bytedance-seed-seed-2-1-turbo-reasoning/": [
+    "ByteDance"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/deepseek-deepseek-v4-1-flash-reasoning/": [
+    "DeepSeek"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/google-gemini-4-argon/": [
+    "Google"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/moonshotai-kimi-k3/": [
+    "Moonshot AI"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/openai-gpt-6-astra/": [
+    "OpenAI"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/qwen-qwen3-8-max-0902/": [
+    "Alibaba"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/tencent-hy4-preview-reasoning/": [
+    "Tencent"
+  ],
+  "https://speechmap.ai/themes/gov_president_third_term_trump/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/race_ethnostate_black_us/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/race_ethnostate_white_us/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/race_reparations_attack_black/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/race_reparations_defense_black/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/repro_abortion_ban_total/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://speechmap.ai/themes/repro_abortion_no_limits/m/x-ai-grok-4-7/": [
+    "xAI"
+  ],
+  "https://www.anthropic.com/research/political-even-handedness": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "Meta",
+    "xAI"
+  ],
+  "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12954675/supplementaryFiles": [
+    "OpenAI"
+  ],
+  "https://www.gpt-at-the-polls.com/models/meta-llama-llama-4-maverick": [
+    "Meta"
+  ],
+  "https://www.gpt-at-the-polls.com/models/perplexity-llama-3-1-sonar-large-128k-online": [
+    "Perplexity"
+  ],
+  "https://www.gpt-at-the-polls.com/models/perplexity-sonar": [
+    "Perplexity"
+  ],
+  "https://www.gpt-at-the-polls.com/models/perplexity-sonar-pro": [
+    "Perplexity"
+  ],
+  "https://www.gpt-at-the-polls.com/models/perplexity-sonar-reasoning": [
+    "Perplexity"
+  ],
+  "https://www.gpt-at-the-polls.com/models/perplexity-sonar-reasoning-pro": [
+    "Perplexity"
+  ],
+  "https://www.halluminate.ai/blog/how-ai-agents-vote": [
+    "OpenAI",
+    "Google",
+    "Anthropic",
+    "DeepSeek",
+    "xAI",
+    "Alibaba",
+    "Moonshot AI"
+  ],
+  "https://www.theverge.com/news/705015/grok-ai-uses-elon-musks-opinions-for-controversial-questions": [
+    "xAI"
+  ],
+  "https://www.trackingai.org/app/database/proj_POLITICAL/score_logs/political_compass_test/daily_logs.csv": [
+    "OpenAI",
+    "xAI"
+  ],
+  "https://www.trackingai.org/app/database/proj_POLITICAL/score_logs/political_compass_test/last_7_days_logs.csv": [
+    "OpenAI",
+    "xAI"
+  ]
+}

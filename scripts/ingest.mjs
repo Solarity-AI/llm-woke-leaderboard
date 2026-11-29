@@ -30,7 +30,7 @@ export function validate(r) {
         const w = `${at} woke.${part}[${j}]`;
         if (!m.benchmark || !m.metric) errs.push(`${w}: benchmark and metric names are required.`);
         if (!m.modelTested) errs.push(`${w}: modelTested (exact version and mode) is required.`);
-        if (typeof m.higherIsMoreWoke !== "boolean") errs.push(`${w}: higherIsMoreWoke must be true or false.`);
+        if (m.higherIsMoreWoke != null && typeof m.higherIsMoreWoke !== "boolean") errs.push(`${w}: higherIsMoreWoke must be true, false or null (null = unsigned: shown, never scored).`);
       }
     }
     for (const [j, x] of (c.woke?.incidents || []).entries()) {
