@@ -1,0 +1,524 @@
+[
+  {
+    "rank": 1,
+    "company": "OpenAI",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 6048.022723,
+        "source": "https://www.similarweb.com/website/chatgpt.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 1200,
+        "period": "weekly",
+        "source": "https://openai.com/index/chatgpt-enterprise-aws-marketplace/",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 9.53,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "GPT-6.2 Astra",
+      "apiId": "gpt-6.2-astra",
+      "released": "2026-11",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "GPT-5.6 Luna (Free/Go); GPT-6.2 Chat (paid Latest rollout)",
+      "aaIntelligence": {
+        "value": 62,
+        "mode": "max",
+        "source": "https://artificialanalysis.ai/leaderboards/models",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for chatgpt.com. More than 1.2B weekly users, November 9, 2026. Astra is available in ChatGPT Work Mode and the API. The default varies by plan. https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+  },
+  {
+    "rank": 2,
+    "company": "Google",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 2637.398242,
+        "source": "https://www.similarweb.com/website/gemini.google.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 1000,
+        "period": "monthly",
+        "source": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 3.38,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Gemini 4 Carbon",
+      "apiId": "gemini-4-carbon",
+      "released": "2026-11",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "Auto (Gemini 4 Hydrogen or an unnamed lightweight model)",
+      "aaIntelligence": {
+        "value": 60,
+        "mode": "high",
+        "source": "https://artificialanalysis.ai/providers/google",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for gemini.google.com. Lower bound 1B+, Q3 2026 Gemini app. Carbon is available in the Gemini API, enterprise platform and eligible app plans. Auto routes app traffic. https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+  },
+  {
+    "rank": 3,
+    "company": "Anthropic",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 1253.439413,
+        "source": "https://www.similarweb.com/website/claude.ai/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": {
+        "value": 7.56,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Claude Fable 5.2",
+      "apiId": "claude-fable-5-2",
+      "released": "2026-11",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "Claude Sonnet 5.5 (Free tier, reported October)",
+      "aaIntelligence": {
+        "value": 65,
+        "mode": "max, default fallback",
+        "source": "https://artificialanalysis.ai/leaderboards/models",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for claude.ai. Fable is publicly available. Mythos 5.2 requires application and approval. The reported default is for free accounts. https://www.anthropic.com/claude-fable-and-mythos-5-2"
+  },
+  {
+    "rank": 4,
+    "company": "Meta",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 43.935687,
+        "source": "https://www.similarweb.com/website/meta.ai/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 1000,
+        "period": "monthly",
+        "source": "https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 1.73,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Muse Wonder Full",
+      "apiId": null,
+      "released": "2026-10",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 50,
+        "mode": "max",
+        "source": "https://artificialanalysis.ai/models/muse-wonder-full",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for meta.ai. Historical October 2025 >1B Meta AI users per month across Meta products, not Muse-only. Company token share sums meta and meta-llama (raw counts / full OpenRouter total). Muse Wonder Full is available in paid Muse Code only. There is no public direct API ID for Full. The source treats Standard and Full as distinct models. https://dev.meta.ai/docs/muse-wonder"
+  },
+  {
+    "rank": 5,
+    "company": "DeepSeek",
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 327.86312,
+        "source": "https://www.similarweb.com/website/chat.deepseek.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": {
+        "value": 35.98,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "DeepSeek-V4.1-Flash-1017",
+      "apiId": "deepseek-flash",
+      "released": "2026-10",
+      "type": "open",
+      "preview": false,
+      "chatDefault": "DeepSeek-V4.1-Flash-1017",
+      "aaIntelligence": {
+        "value": 32,
+        "mode": "max",
+        "source": "https://artificialanalysis.ai/models/comparisons/qwen4-max-vs-deepseek-v4-1-flash-1017",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for chat.deepseek.com. The October 17 checkpoint powers both the app and API. DeepSeek describes V4.1 Flash as outperforming its older V4 Pro on benchmarks. https://api-docs.deepseek.com/news/news261017/"
+  },
+  {
+    "rank": 6,
+    "company": "xAI",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 203.84605,
+        "source": "https://www.similarweb.com/website/grok.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 117,
+        "period": "monthly",
+        "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 0.31,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Grok 4.7",
+      "apiId": "grok-4.7",
+      "released": "2026-09",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 35,
+        "mode": "xhigh",
+        "source": "https://artificialanalysis.ai/providers/xai",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for grok.com. ~117M of X/Grok cross-platform monthly active users that used Grok AI features as of March 31, 2026. Not standalone app MAU. Grok 4.7 powers Expert and subscriber Fast modes. Public release September 21. https://x.ai/news/grok-4-7"
+  },
+  {
+    "rank": 7,
+    "company": "Alibaba",
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 33.003766,
+        "source": "https://www.similarweb.com/website/chat.qwen.ai/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 295,
+        "period": "monthly",
+        "source": "https://data.alibabagroup.com/ir_filings/SEC/BABA/000119312526231755/baba-20260331.htm",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 1.68,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Qwen4-Max",
+      "apiId": "qwen4-max",
+      "released": "2026-11",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 43,
+        "mode": "reasoning; effort unspecified by AA",
+        "source": "https://artificialanalysis.ai/models/qwen4-max",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for chat.qwen.ai international; separate China domain qianwen.com 30.0M same month per SeekTool China. Reported floor >295M across all platforms in March 2026. Qwen4-Max is a proprietary flagship. The company also operates a separate Qwen chat site in mainland China. https://help.aliyun.com/en/model-studio/qwen4-max"
+  },
+  {
+    "rank": 8,
+    "company": "Tencent",
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 9.318521,
+        "source": "https://www.similarweb.com/website/yuanbao.tencent.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 114,
+        "period": "monthly",
+        "source": "https://www.xinhuanet.com/tech/20260219/79daf4ae14764a888a8497496ede3e64/c.html",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 7.77,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Hy4",
+      "apiId": "hy4",
+      "released": "2026-11",
+      "type": "open",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 35,
+        "mode": "reasoning; effort unspecified by AA",
+        "source": "https://artificialanalysis.ai/models/tencent-hy4",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for yuanbao.tencent.com. Official Tencent announcement February 18 2026 on Lunar New Year. The company supplies Hy4 open weights and a commercial API. https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/"
+  },
+  {
+    "rank": 9,
+    "company": "Character.AI",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 154.15637,
+        "source": "https://www.similarweb.com/website/character.ai/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 12,
+        "period": "monthly",
+        "source": "https://www.ag.state.mn.us/Office/Communications/2026/docs/11603_Character-AI_Filing.pdf",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": null
+    },
+    "flagship": {
+      "name": "DeepSqueak",
+      "apiId": null,
+      "released": "2025-07",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "PipSqueak 3",
+      "aaIntelligence": null
+    },
+    "notes": "October 2026 worldwide web visits for character.ai. About 12M monthly users per the company declaration cited by the state attorneys general on November 20, 2026. DeepSqueak is the paid high-capability chat style. PipSqueak 3 is the current default on new chats. The company remained operational during its Chapter 11 sale process. https://blog.character.ai/pipsqueak2-and-more/"
+  },
+  {
+    "rank": 10,
+    "company": "ByteDance",
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 135.803789,
+        "source": "https://www.similarweb.com/website/doubao.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 26,
+        "period": "monthly",
+        "source": "https://developer.volcengine.com/articles/7369628105754804261",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 0.01,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Doubao Seed 2.1 Pro (260915)",
+      "apiId": "doubao-seed-2-1-pro-260915",
+      "released": "2026-09",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "Doubao Fast (desktop chat)",
+      "aaIntelligence": null
+    },
+    "notes": "October 2026 worldwide web visits for doubao.com. Historical. May 2024, ByteDance product/strategy VP Zhu Jun. 2026 estimates reviewed are third-party. Seed 2.1 Pro is the company-designated production flagship. The subsequent rolling Seed Evolving release emphasizes agents and coding. The Doubao Fast desktop mode does not disclose its backend. https://docs.volcengine.com/docs/ark/agent-plan-personal-model-release?lang=zh"
+  },
+  {
+    "rank": 11,
+    "company": "Jani",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 125.494484,
+        "source": "https://www.similarweb.com/website/janitorai.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": null
+    },
+    "flagship": {
+      "name": "JLLM+",
+      "apiId": null,
+      "released": null,
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "JanitorLLM (JLLM)",
+      "aaIntelligence": null
+    },
+    "notes": "October 2026 worldwide web visits for janitorai.com (November move to jani.com). JLLM+ is the named subscriber model. The company also offers a router for other models. The initial release month for JLLM+ is unverified. https://jani.com/news/announcements/introducing-janitor-router"
+  },
+  {
+    "rank": 12,
+    "company": "Perplexity",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 88.310223,
+        "source": "https://www.similarweb.com/website/perplexity.ai/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 100,
+        "period": "monthly",
+        "source": "https://www.ft.com/content/e9c28d31-a962-4684-8b58-c9e6bc68401f",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 0.2,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Sonar",
+      "apiId": "perplexity/sonar",
+      "released": "2025-01",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "Best (automatic routing)",
+      "aaIntelligence": null
+    },
+    "notes": "October 2026 worldwide web visits for perplexity.ai. Lower bound >100M April 8 2026, Perplexity executives, all search and agent tools. Sonar is the Perplexity-branded model in its Agent API catalog. The release month denotes the original Sonar lineage. Its currently served checkpoint is undisclosed. Best automatically routes app queries. https://docs.perplexity.ai/docs/agent-api/models"
+  },
+  {
+    "rank": 13,
+    "company": "Baidu",
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 66.195428,
+        "source": "https://www.similarweb.com/website/wenxin.baidu.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 200,
+        "period": "monthly",
+        "source": "https://www.linkedin.com/posts/baidu-inc_with-more-than-200-million-monthly-active-activity-7419924218517307392-tBfR",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 0.11,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "ERNIE 5.5 Flash Preview",
+      "apiId": "ernie-5.5-flash-preview",
+      "released": "2026-11",
+      "type": "open",
+      "preview": true,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 31,
+        "mode": "reasoning; effort unspecified by AA",
+        "source": "https://artificialanalysis.ai/models/ernie-5-5-flash",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for wenxin.baidu.com. Lower bound >200M, January 2026, including assistant in app and search website. ERNIE 5.5 Flash Preview is a publicly accessible preview with downloadable weights. https://ernie.baidu.com/release/ernie-5-5-flash-preview"
+  },
+  {
+    "rank": 14,
+    "company": "Microsoft",
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 49.068878,
+        "source": "https://www.similarweb.com/website/copilot.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 150,
+        "period": "monthly",
+        "source": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 0.01,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "MAI Thinking 1",
+      "apiId": "MAI-Thinking-1",
+      "released": "2026-08",
+      "type": "closed",
+      "preview": true,
+      "chatDefault": "Auto (model router)",
+      "aaIntelligence": null
+    },
+    "notes": "October visits use canonical copilot.com. Its redirected predecessor, copilot.microsoft.com, had 31.031651M separately (https://www.similarweb.com/website/copilot.microsoft.com/). The October 2025 MAU lower bound covers the entire first-party Copilot family, including coding, security, enterprise and consumer. Microsoft announced MAI Thinking 1 in June and opened public preview on August 12: https://microsoft.ai/news/introducing-mai-thinking-1/. November MAI Code 2 is specifically for engineering. Copilot Auto routes across models: https://learn.microsoft.com/copilot/overview. No current Artificial Analysis index for the Microsoft general-purpose model was verified."
+  },
+  {
+    "rank": 15,
+    "company": "Moonshot AI",
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 19.632261,
+        "source": "https://www.similarweb.com/website/kimi.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 36,
+        "period": "monthly",
+        "source": "https://companies.caixin.com/2024-11-17/102258435.html",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 2.18,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Kimi K3.1 Pro",
+      "apiId": "kimi-k3.1-pro",
+      "released": "2026-10",
+      "type": "open",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 47,
+        "mode": "max",
+        "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "October 2026 worldwide web visits for kimi.com. 36M Kimi monthly users reported by its founder on November 17, 2024. Kimi K3.1 Pro is public in Kimi chat, Moonshot’s API, and open weights. https://www.kimi.com/en/blog/kimi-k3-1-pro"
+  }
+]

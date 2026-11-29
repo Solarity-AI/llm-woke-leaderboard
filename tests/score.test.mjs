@@ -99,3 +99,14 @@ test("scoreAll reports each model's lean", () => {
   const s = scoreAll(["A", "B", "C"].map((n, i) => co(n, { politicalLean: [m("B", i, { direction: i === 2 ? "right" : "left" }), m("C", i)] })));
   assert.deepEqual(s.map(x => x.lean), ["left", "left", "right"]);
 });
+
+test("an unsigned measurement (higherIsMoreWoke null) is never scored", () => {
+  const s = scoreAll(["A", "B", "C"].map((n, i) => co(n, { doubleStandards: [m("U", i * 10, { higherIsMoreWoke: null })] })));
+  assert.ok(s.every(x => x.score == null && x.calc.length === 0));
+});
+
+test("lean counts 1 vote per benchmark, not per row", () => {
+  const row = (benchmark, direction) => ({ benchmark, metric: Math.random() + "", value: 1, direction });
+  const woke = { politicalLean: [row("Many", "left"), row("Many", "left"), row("Many", "left"), row("X", "right"), row("Y", "right")] };
+  assert.equal(leanOf(woke), "right");
+});

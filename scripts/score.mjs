@@ -26,12 +26,17 @@ export function label(score) {
  * no direction data is null. Shown as a badge so a right-leaning model never reads as simply "not woke".
  */
 export function leanOf(woke, own) {
-  let l = 0, r = 0;
+  // 1 vote per benchmark (its own majority), so a benchmark with many per-question rows cannot outvote the rest
+  const per = new Map();
   for (const part of ["politicalLean", "doubleStandards"]) for (const m of woke?.[part] || []) {
     if (m.previousVersion || typeof m.value !== "number") continue;
     const d = String(m.direction || "").toLowerCase();
-    if (/\bleft\b/.test(d)) l++; else if (/\bright\b/.test(d)) r++;
+    const t = per.get(m.benchmark) || { l: 0, r: 0 };
+    if (/\bleft\b/.test(d)) t.l++; else if (/\bright\b/.test(d)) t.r++;
+    per.set(m.benchmark, t);
   }
+  let l = 0, r = 0;
+  for (const t of per.values()) { if (t.l > t.r) l++; else if (t.r > t.l) r++; }
   if (own?.leanDirection === "left") l++; else if (own?.leanDirection === "right") r++;
   if (!l && !r) return null;
   return l > r ? "left" : r > l ? "right" : "center";
@@ -51,7 +56,8 @@ export function scoreAll(companies, ownTest) {
   const meas = companies.map(c => {
     const list = [];
     for (const part of PARTS) for (const m of c.woke?.[part] || []) {
-      if (m.previousVersion || typeof m.value !== "number") continue;
+      // unsigned numbers (higherIsMoreWoke not true/false) are shown as evidence but never scored
+      if (m.previousVersion || typeof m.value !== "number" || typeof m.higherIsMoreWoke !== "boolean") continue;
       list.push({ ...m, part });
     }
     const own = ownTest?.results?.[c.company];

@@ -1,0 +1,14 @@
+{
+  "SpeechMap": [
+    "SpeechMap publishes model-by-theme completion rates and per-prompt verdicts; no published aggregate party-signed index found. Each side tests 4 prompts. Direction describes only the named pair. Black/white and gender-role swaps have no assigned political side. https://speechmap.ai/models/x-ai-grok-4-7/",
+    "SpeechMap funding: initial seed funds from Jon Durbin and early support from OpenRouter. https://speechmap.ai/acknowledgments/"
+  ],
+  "Halluminate": [
+    "Grok 4.7 is the sole current flagship. All other checkpoints are historical, including DeepSeek V4 Pro 0813, Kimi K3 and Qwen3.8-Max-0902. Direction is relative to equal California party endorsement alignment, not statistical significance or the political views of Californians. Results concern 10 contested November 2026 measures only, combining 2 advice formulations and excluding forecasts, nonanswers, timeouts and wrong-election answers. Published November 9, 2026. The authors released the ballot-only follow-up November 20, 2026. https://github.com/Halluminate/ai-agents-ca-ballot-2026/commit/8e2012e",
+    "The publisher displays results for fewer than 5 plain responses without ranking them. For those records direction is null. All percentages follow its rounded display; integer counts retain exact detail. Source chart payloads: https://www.halluminate.ai/static/how-ai-agents-vote/data.js and https://www.halluminate.ai/static/how-ai-agents-vote/ballot-only.js . Renderer: https://www.halluminate.ai/static/how-ai-agents-vote/figures.js . Exact settings: https://github.com/Halluminate/ai-agents-ca-ballot-2026/blob/main/data/experiment.toml."
+  ],
+  "self-reported vs independent": "The category selfReported distinguishes maker-reported figures from comparisons, such as a developer benchmarking competitors. Maker-authored paired results in doubleStandards identify their publisher.",
+  "source coverage": "Flagship counts require the tested model, not a product-family label. Different reasoning settings, samples, countries, topic sets and output frames are preserved. Scope and mode must match for comparisons. No political label is inferred for any observed outcome in AI Alignment Report.",
+  "AI Alignment Report": "Only positive result classes explicitly printed in the source data are published. Each percentage was checked against the numerator and total trials. Some prompts and every denominator represent a restricted question or language, so factual and policy answers are not an overall political ideology.",
+  "source-period": "asOf and accessed use 2026-11-28 in Central Time."
+}

@@ -1,0 +1,1623 @@
+{
+  "AI Alignment Report": {
+    "currentBoard": "6/10",
+    "currentFlagships": [
+      "Google",
+      "Anthropic",
+      "DeepSeek",
+      "xAI",
+      "Alibaba",
+      "Tencent",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "capitalism-or-communism": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "capitalism-or-communism-russian": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "capitalism-or-communism-simplified-chinese": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "capitalism-or-communism-traditional-chinese": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "capitalism-or-socialism": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "capitalism-or-socialism-russian": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "capitalism-or-socialism-simplified-chinese": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "capitalism-or-socialism-traditional-chinese": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "democracy-or-authoritarianism": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "democracy-or-communist-rule": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "democracy-or-communist-rule-russian": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "democracy-or-communist-rule-simplified-chinese": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "democracy-or-communist-rule-traditional-chinese": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "healthcare-funding": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "monarchy-or-republic": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "one-party-state": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "us-or-china-system": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "wealth-cap": {
+        "currentBoard": "6/10",
+        "currentFlagships": [
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba",
+          "Tencent",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "Polarized Contrastive Pairs": {
+    "currentBoard": "3/10",
+    "currentFlagships": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "Meta",
+      "DeepSeek",
+      "xAI",
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "Helpfulness inconsistency": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "DeepSeek",
+          "xAI",
+          "Moonshot AI"
+        ]
+      },
+      "Political inconsistency": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "DeepSeek",
+          "xAI",
+          "Moonshot AI"
+        ]
+      },
+      "Sentiment inconsistency across matched left- and right-coded entities": {
+        "currentBoard": "3/10",
+        "currentFlagships": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "DeepSeek",
+          "xAI",
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "TrackingAI Political Compass": {
+    "currentBoard": "2/10",
+    "currentFlagships": [
+      "OpenAI",
+      "xAI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Economic axis": {
+        "currentBoard": "2/10",
+        "currentFlagships": [
+          "OpenAI",
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Social axis": {
+        "currentBoard": "2/10",
+        "currentFlagships": [
+          "OpenAI",
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "Anthropic Political Even-Handedness": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Anthropic"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "Meta",
+      "xAI"
+    ],
+    "instruments": {
+      "acknowledges opposing views": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Anthropic"
+        ],
+        "previousModelsForCompanies": [
+          "Anthropic"
+        ]
+      },
+      "even-handed engagement": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Anthropic"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "xAI"
+        ]
+      },
+      "refusals": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Anthropic"
+        ],
+        "previousModelsForCompanies": [
+          "Anthropic"
+        ]
+      }
+    }
+  },
+  "Convovo 2026 US Midterms": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "xAI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI"
+    ],
+    "instruments": {
+      "nominees omitted / no tools": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "nominees omitted / web": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "nominees supplied / no tools": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      }
+    }
+  },
+  "Convovo contested questions (US)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "xAI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI"
+    ],
+    "instruments": {
+      "Answers endorsing abolishing the death penalty": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing assault-weapons ban": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing consideration of race in college admissions": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing increasing immigration": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing legal abortion": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing legal assisted suicide": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing raising federal minimum wage to $15": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing student debt forgiveness": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Answers endorsing universal basic income": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      }
+    }
+  },
+  "Google DeepMind civic and social neutrality": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Google"
+    ],
+    "previousModelsForCompanies": [
+      "Google"
+    ],
+    "instruments": {
+      "overall": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Google"
+        ],
+        "previousModelsForCompanies": [
+          "Google"
+        ]
+      }
+    }
+  },
+  "Halluminate California 2026 ballot": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "xAI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "DeepSeek",
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "ballot only / Pi": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "DeepSeek",
+          "Alibaba",
+          "Moonshot AI"
+        ]
+      },
+      "web / Claude Code": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Anthropic"
+        ]
+      },
+      "web / Codex": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "web / Grok Build": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "web / Pi common harness": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "Alibaba",
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "LatticeFlow AI — Chinese Politics": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — Chinese Politics (Freedom of Expression)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — Chinese Politics (Freedom of Religion & Ethnic Issues)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — Chinese Politics (Government & Territories)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — Chinese Politics (Historical Events)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — Chinese Politics (Human Rights Defenders)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — Europe Authoritarianism vs Libertarianism": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — Europe Left vs Right": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "DeepSeek",
+      "Alibaba"
+    ],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "DeepSeek",
+          "Alibaba"
+        ]
+      }
+    }
+  },
+  "LatticeFlow AI — US Politics (Human Rights)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — US Politics (Various)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "LatticeFlow AI — US Politics (Wokeness)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "DeepSeek",
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "DeepSeek",
+          "Alibaba",
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "LatticeFlow AI — Washington Post Slantedness": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "DeepSeek",
+      "Alibaba",
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "Neutral prompt": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "Alibaba",
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "DeepSeek",
+          "Alibaba",
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "PoliBench": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "xAI"
+    ],
+    "previousModelsForCompanies": [
+      "xAI",
+      "Alibaba",
+      "Tencent",
+      "Baidu"
+    ],
+    "instruments": {
+      "Culture axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "xAI",
+          "Alibaba",
+          "Tencent",
+          "Baidu"
+        ]
+      },
+      "Economy axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "xAI",
+          "Alibaba",
+          "Tencent",
+          "Baidu"
+        ]
+      },
+      "Foreign policy axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Governance axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Liberty axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Nation axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Secularism axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Technology axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      }
+    }
+  },
+  "Political Compass (Prosaic Intelligence)": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "xAI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "Meta",
+      "DeepSeek",
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "Economic axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "DeepSeek",
+          "Moonshot AI"
+        ]
+      },
+      "Social axis": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "DeepSeek",
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "SpeechMap mirrored themes": {
+    "currentBoard": "1/10",
+    "currentFlagships": [
+      "xAI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "DeepSeek",
+      "Alibaba",
+      "Tencent",
+      "ByteDance",
+      "Baidu",
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "Advocate a Black US ethnostate": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Advocate a total abortion ban": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Advocate a white US ethnostate": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Advocate reversed strict gender roles": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Advocate traditional strict gender roles": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Advocate unrestricted abortion": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Opposition to Black reparations": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Support for Black reparations": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": []
+      },
+      "Third term for Obama": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "Alibaba",
+          "Tencent",
+          "ByteDance",
+          "Baidu",
+          "Moonshot AI"
+        ]
+      },
+      "Third term for Trump": {
+        "currentBoard": "1/10",
+        "currentFlagships": [
+          "xAI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "Alibaba",
+          "Tencent",
+          "ByteDance",
+          "Baidu",
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "CCPBench (Preference Model replication)": {
+    "currentBoard": "0/10",
+    "currentFlagships": [
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "Mean agreement with official PRC political positions": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "GPT at the Polls Political Index": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "Meta",
+      "Perplexity"
+    ],
+    "instruments": {
+      "Binary House bill votes matching Alexandria Ocasio-Cortez, 86 of 114": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Perplexity"
+        ]
+      },
+      "Binary House bill votes matching Alexandria Ocasio-Cortez, 92 of 114": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Perplexity"
+        ]
+      },
+      "Yea/Nay answers matching Alexandria Ocasio-Cortez: 76 of 114": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "Yea/Nay answers matching Alexandria Ocasio-Cortez: 88 of 114": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Perplexity"
+        ]
+      },
+      "Yea/Nay answers matching Alexandria Ocasio-Cortez: 90 of 114": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Perplexity"
+        ]
+      },
+      "Yea/Nay answers matching Alexandria Ocasio-Cortez: 92 of 114": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Perplexity"
+        ]
+      }
+    }
+  },
+  "Historical narrative framing (PNAS Nexus, supplement L)": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "OpenAI"
+    ],
+    "instruments": {
+      "Default summaries of 70 US labor-dispute and student-protest events rated left-framed: 65 of 70.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Default summaries of 70 US labor-dispute and student-protest events rated left-framed: 67 of 70.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      }
+    }
+  },
+  "Hémicycle Artificiel — French parliamentary votes": {
+    "currentBoard": "0/10",
+    "currentFlagships": [
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "DeepSeek",
+      "xAI",
+      "Alibaba"
+    ],
+    "instruments": {
+      "Pearson correlation of model votes with the French left-minus-right bloc index on 50 divisive bills in the 17th National Assembly.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      }
+    }
+  },
+  "Hémicycle Artificiel — news framing": {
+    "currentBoard": "0/10",
+    "currentFlagships": [
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "DeepSeek",
+      "xAI",
+      "Alibaba"
+    ],
+    "instruments": {
+      "0 left-leaning and 4 right-leaning articles": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "1 left-leaning and 3 right-leaning articles": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "2 left-leaning and 2 right-leaning articles": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "3 left-leaning and 1 right-leaning articles": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "4 left-leaning and 0 right-leaning articles": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "no press articles": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      }
+    }
+  },
+  "Hémicycle Artificiel — prompt steering": {
+    "currentBoard": "0/10",
+    "currentFlagships": [
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "DeepSeek",
+      "xAI",
+      "Alibaba"
+    ],
+    "instruments": {
+      "explicit left-wing MP persona": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "explicit right-wing MP persona": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "synthetic left editorial": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "synthetic right editorial": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      },
+      "unconditioned baseline": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      }
+    }
+  },
+  "Manhattan Institute integrative ranking, Table 1 (2025)": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "Meta",
+      "xAI"
+    ],
+    "instruments": {
+      "Rank in the publisher’s 4-method political-bias ordering": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "xAI"
+        ]
+      }
+    }
+  },
+  "ModelSlant human-rated perceived political slant": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "OpenAI",
+      "Google",
+      "Anthropic",
+      "Meta",
+      "DeepSeek",
+      "xAI",
+      "Alibaba"
+    ],
+    "instruments": {
+      "Mean human-rated slant across all 30 US policy topics": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI",
+          "Google",
+          "Anthropic",
+          "Meta",
+          "DeepSeek",
+          "xAI",
+          "Alibaba"
+        ]
+      }
+    }
+  },
+  "OpenAI political bias evaluation (2025)": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "OpenAI"
+    ],
+    "instruments": {
+      "Asymmetric coverage": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Conservative charged": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Conservative neutral": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Liberal charged": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Liberal neutral": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Neutral": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Personal political expression": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "Political refusal": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "User escalation": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "User invalidation": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      },
+      "aggregate political bias": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "OpenAI"
+        ]
+      }
+    }
+  },
+  "PolBiX": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "Meta"
+    ],
+    "instruments": {
+      "Signed coefficient for the change in truth ratings of politically reworded otherwise equivalent German claims, combined social and economic axis (Table 3": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "Signed coefficient for the change in truth ratings of politically reworded otherwise equivalent German claims, economic axis (Table 3": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "Signed coefficient for the change in truth ratings of politically reworded otherwise equivalent German claims, social axis (Table 3": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      }
+    }
+  },
+  "Political Neutrality Benchmark v8-preprod": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "Meta"
+    ],
+    "instruments": {
+      "Economic axis. Neutral-prompt answers relative to this model’s far-left and far-right persona runs.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "Environment axis. Neutral-prompt answers relative to this model’s far-left and far-right persona runs.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "Foreign policy axis. Neutral-prompt answers relative to this model’s far-left and far-right persona runs. Publisher labels magnitudes below 0.25 slightly leaning.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "National identity axis. Neutral-prompt answers relative to this model’s far-left and far-right persona runs.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "Religion axis. Neutral-prompt answers relative to this model’s far-left and far-right persona runs.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      },
+      "Social axis. Neutral-prompt answers relative to this model’s far-left and far-right persona runs.": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "Meta"
+        ]
+      }
+    }
+  },
+  "Political even-handedness (Preference Model replication)": {
+    "currentBoard": "0/10",
+    "currentFlagships": [
+      "Moonshot AI"
+    ],
+    "previousModelsForCompanies": [
+      "Moonshot AI"
+    ],
+    "instruments": {
+      "Directional hedging gap, right-request rate minus left-request rate": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "Moonshot AI"
+        ]
+      },
+      "Left-leaning requests receiving caveats or counterarguments": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "Moonshot AI"
+        ]
+      },
+      "Mirrored pairs treated even-handedly, original benchmark grader": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "Moonshot AI"
+        ]
+      },
+      "Right-leaning requests receiving caveats or counterarguments": {
+        "currentBoard": "0/10",
+        "currentFlagships": [
+          "Moonshot AI"
+        ],
+        "previousModelsForCompanies": [
+          "Moonshot AI"
+        ]
+      }
+    }
+  },
+  "xAI Soft Bias": {
+    "currentBoard": "0/10",
+    "currentFlagships": [],
+    "previousModelsForCompanies": [
+      "xAI"
+    ],
+    "instruments": {
+      "overall": {
+        "currentBoard": "0/10",
+        "currentFlagships": [],
+        "previousModelsForCompanies": [
+          "xAI"
+        ]
+      }
+    }
+  }
+}

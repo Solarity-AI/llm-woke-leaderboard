@@ -1,0 +1,385 @@
+[
+  {
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 49.068878,
+        "source": "https://www.similarweb.com/website/copilot.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 150,
+        "period": "monthly",
+        "source": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 0.01,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "MAI Thinking 1",
+      "apiId": "MAI-Thinking-1",
+      "released": "2026-08",
+      "type": "closed",
+      "preview": true,
+      "chatDefault": "Auto (model router)",
+      "aaIntelligence": null
+    },
+    "notes": "October visits use canonical copilot.com. Its redirected predecessor, copilot.microsoft.com, had 31.031651M separately (https://www.similarweb.com/website/copilot.microsoft.com/). The October 2025 MAU lower bound covers the entire first-party Copilot family, including coding, security, enterprise and consumer. Microsoft announced MAI Thinking 1 in June and opened public preview on August 12: https://microsoft.ai/news/introducing-mai-thinking-1/. November MAI Code 2 is specifically for engineering. Copilot Auto routes across models: https://learn.microsoft.com/copilot/overview. No current Artificial Analysis index for the Microsoft general-purpose model was verified.",
+    "company": "Microsoft",
+    "rank": 14
+  },
+  {
+    "rank": 16,
+    "company": "Sber",
+    "country": "RU",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 13.173489,
+        "source": "https://www.similarweb.com/website/giga.chat/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 20,
+        "period": "monthly",
+        "source": "https://www.sberbank.com/common/img/uploaded/files/info/ifrs_results_q4_1pbxnuiy_2025.pdf",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": null
+    },
+    "flagship": {
+      "name": "GigaChat 4 708B-A41B",
+      "apiId": null,
+      "released": "2026-11",
+      "type": "open",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": null
+    },
+    "notes": "October 2026 worldwide traffic to giga.chat. The Q4 2025 investor presentation reported more than 20M monthly GigaChat users. The flagship GigaChat 4 708B-A41B is available in GigaChat with downloadable MIT-licensed weights. https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+  },
+  {
+    "country": "RU",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 12.70199,
+        "source": "https://www.similarweb.com/website/alice.yandex.ru/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 45,
+        "period": "weekly",
+        "source": "https://ir.yandex.ru/financial-releases?report=q3&year=2026",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": null
+    },
+    "flagship": {
+      "name": "Alice AI LLM",
+      "apiId": "gpt://<folder_ID>/aliceai-llm",
+      "released": "2025-10",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": null
+    },
+    "notes": "Alice AI chat 45M weekly users in Q3 2026; the higher 54.8M monthly counts exposures to answers in Yandex Search and is separate. Yandex had 12.701990M October visits to alice.yandex.ru. https://ir.yandex.ru/financial-releases?report=q3&year=2026",
+    "company": "Yandex",
+    "rank": 17
+  },
+  {
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 5.467595,
+        "source": "https://www.similarweb.com/website/talkie-ai.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": {
+        "value": 20.051,
+        "period": "monthly",
+        "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0109/11985589/sehk25122100307.pdf",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": {
+        "value": 3.84,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "MiniMax M3.1 Flash",
+      "apiId": "MiniMax-M3.1-Flash",
+      "released": "2026-10",
+      "type": "open",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 29,
+        "mode": "max",
+        "source": "https://artificialanalysis.ai/models/minimax-m3-1-flash",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "Similarweb October 2026. Semrush estimates 13.81M on this same domain https://www.semrush.com/website/talkie-ai.com/overview/. MAU is official Jan–Sep 2025 average for international and Chinese versions combined. Unique’s newer October estimate 11M is for Talkie only and is third-party: https://www.reuters.com/business/retail-consumer/apple-pulls-minimax-ai-chatbot-app-store-over-child-safety-concerns-2026-11-26/. Compare Sber with the prespecified source priority; its disclosed 20M is a floor.",
+    "company": "MiniMax",
+    "rank": 18
+  },
+  {
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": null,
+      "activeUsersM": {
+        "value": 18,
+        "period": "monthly",
+        "source": "https://finance.sina.com.cn/tech/shenji/2024-11-20/doc-incwtriz0978763.shtml",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": null
+    },
+    "notes": "CEO reported peak MAU above 18M in Q3 2024 during earnings call. Includes private messages, comment interaction, Olympic predictions; no current-period product figure. Video viewers and Kling video creation are ineligible measures for chat. https://ir.kuaishou.com/zh-hans/news-releases/news-release-details/kuaishoukejifabu2026niandisanjiduweijingshenhecaiwuyeji/",
+    "company": "Kuaishou",
+    "rank": 19
+  },
+  {
+    "country": "KR",
+    "popularity": {
+      "monthlyWebVisitsM": null,
+      "activeUsersM": {
+        "value": 10,
+        "period": "monthly",
+        "source": "https://view.asiae.co.kr/en/article/2026080709204607613",
+        "accessed": "2026-11-28"
+      },
+      "openrouterTokenSharePct": null
+    },
+    "notes": "CEO-disclosed early August 2026 10M AI Tab MAU (conversational search). Installation-wide NAVER traffic is much broader. https://www.navercorp.com/en/media/aiInNaver/naverAiDetail?seq=10034895",
+    "company": "NAVER",
+    "rank": 20
+  },
+  {
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 9.176366,
+        "source": "https://www.similarweb.com/website/chat.z.ai/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": {
+        "value": 9.81,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "GLM-5.4",
+      "apiId": null,
+      "released": "2026-11",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "GLM-5.3-Flash",
+      "aaIntelligence": null
+    },
+    "notes": "October Similarweb worldwide column for chat.z.ai as republished by Seektool. z.ai whole domain including non-chat destinations was 14M Semrush: https://www.semrush.com/website/z.ai/overview/. October web estimate shown is from the public Similarweb page for the listed domain.",
+    "company": "Z.ai",
+    "rank": 21
+  },
+  {
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 2.320732,
+        "source": "https://www.similarweb.com/website/build.nvidia.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": {
+        "value": 3.93,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Nemotron 3.5 Super VL",
+      "apiId": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "released": "2026-10",
+      "type": "open",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 14,
+        "mode": "1 published effort level, not named",
+        "source": "https://artificialanalysis.ai/models/creators/nvidia",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "NVIDIA open-weight release https://research.nvidia.com/labs/nemotron/Nemotron-3.5-Super-and-Lightning/. Public hosted model ID https://build.nvidia.com/nvidia/nemotron-3.5-super-vl-120b-a12b/deploy. Compared with Nemotron 3 Ultra on the same dated AA index. No global stand-alone consumer-chat usage verified. October web estimate shown is from the public Similarweb page for the listed domain.",
+    "company": "NVIDIA",
+    "rank": 22
+  },
+  {
+    "country": "FR",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 5.761579,
+        "source": "https://www.similarweb.com/website/chat.mistral.ai/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": {
+        "value": 0.27,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "flagship": {
+      "name": "Mistral Large 4",
+      "apiId": "mistral-large-4-0",
+      "released": "2026-10",
+      "type": "open",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": {
+        "value": 26,
+        "mode": "High",
+        "source": "https://artificialanalysis.ai/models/mistral-large-4",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "Current updated open weights became available Oct 29, after the Oct 6 preview: https://mistral.ai/news/mistral-large-4-oss/. API ID: https://docs.mistral.ai/vibe/code/cli/configuration. Code CLI default is known; Vibe Chat's default unverified. Mistral reports 96.6% average refusal on malicious cyber prompts, which does not measure benign refusals: https://mistral.ai/news/mistral-large-4-oss/. Vaneform for the chat-only hostname: https://vaneform.com/e/chat-mistral-ai (5.76M October). October web estimate shown is from the public Similarweb page for the listed domain.",
+    "company": "Mistral AI",
+    "rank": 23
+  },
+  {
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 0.823818,
+        "source": "https://www.similarweb.com/website/mimo.xiaomi.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": {
+        "value": 3.14,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "MiMo studio includes Claw. Chatbot-specific MAU and Similarweb worldwide visits missing. Xiaomi identifies MiMo-V2.6-Pro as flagship https://mimo.mi.com/docs/en-US/updates/feature/platform. October web estimate shown is from the public Similarweb page for the listed domain.",
+    "company": "Xiaomi",
+    "rank": 24
+  },
+  {
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 0.558022,
+        "source": "https://www.similarweb.com/website/stepfun.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": {
+        "value": 2.89,
+        "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+        "accessed": "2026-11-28"
+      }
+    },
+    "notes": "Main app https://chat.stepfun.com/. No verified MAU/October Similarweb confirmed. Flagship is Step 5 Preview https://www.stepfun.com/step-5-preview. October web estimate shown is from the public Similarweb page for the listed domain.",
+    "company": "StepFun",
+    "rank": 25
+  },
+  {
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 0.83285,
+        "source": "https://www.similarweb.com/website/alexa.amazon.com/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": null
+    },
+    "flagship": {
+      "name": "Amazon Nova 2 Lite",
+      "apiId": "amazon.nova-2-lite-v1:0",
+      "released": "2025-12",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": "Alexa+ routes each task across models, including Amazon Nova and Anthropic Claude",
+      "aaIntelligence": null
+    },
+    "notes": "October worldwide visits use alexa.amazon.com, destination of Alexa.com (https://www.aboutamazon.com/news/devices/alexa-plus-web-ai-assistant). Amazon reported hundreds of millions of customers without a weekly/monthly activity window; no Finitizer Amazon lab share was listed. Nova 2 Lite launched December 2, 2025: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html. Nova 2 Pro preview requires an approved Nova Forge subscription: https://docs.aws.amazon.com/nova/latest/nova2-userguide/nova-forge-subscribing.html. No numerical current AA v5 index: https://artificialanalysis.ai/models/nova-2-0-lite. Alexa+ routes per request: https://www.anthropic.com/news/claude-and-alexa-plus.",
+    "company": "Amazon",
+    "rank": 26
+  },
+  {
+    "country": "CN",
+    "popularity": {
+      "monthlyWebVisitsM": {
+        "value": 0.266426,
+        "source": "https://www.similarweb.com/website/xinghuo.xfyun.cn/",
+        "accessed": "2026-11-28"
+      },
+      "activeUsersM": null,
+      "openrouterTokenSharePct": null
+    },
+    "flagship": {
+      "name": "Spark X2.6",
+      "apiId": "spark-x2.6",
+      "released": "2026-10",
+      "type": "closed",
+      "preview": false,
+      "chatDefault": null,
+      "aaIntelligence": null
+    },
+    "notes": "Dedicated host xinghuo.xfyun.cn approximately 0.26643M visits, October 2026, different data provider: https://vaneform.com/e/xinghuo-xfyun-cn. Third-party June 2026 app MAU 2.36M: https://www.aicpb.com/zh/product/%E8%AE%AF%E9%A3%9E%E6%98%9F%E7%81%AB-%E6%87%82%E4%BD%A0%E7%9A%84AI%E5%8A%A9%E6%89%8B/appid1D6F340B9. Official iFlytek reporting often supplies cumulative downloads or numbers for keyboards/education. No 15M threshold verified for Spark. October web estimate shown is from the public Similarweb page for the listed domain.",
+    "company": "iFlytek",
+    "rank": 27
+  },
+  {
+    "country": "JP",
+    "popularity": {
+      "monthlyWebVisitsM": null,
+      "activeUsersM": null,
+      "openrouterTokenSharePct": null
+    },
+    "notes": "Separate application available in November. LINE and Yahoo! aggregate users, search summaries, OpenChat and human messaging are broader products; no verified standalone 15M WAU/MAU. https://www.lycorp.co.jp/ja/ir/library/presentations/main/015/teaserItems2/02/linkList/02/link/jp2026q2_presentation.pdf",
+    "company": "LY Corporation",
+    "rank": 28
+  },
+  {
+    "country": "IN",
+    "popularity": {
+      "monthlyWebVisitsM": null,
+      "activeUsersM": null,
+      "openrouterTokenSharePct": null
+    },
+    "notes": "Indian lab launched chat app https://techcrunch.com/2026/02/20/indias-sarvam-launches-indus-ai-chat-app-as-competition-heats-up/. No official product-specific audience above 15M verified. Downloads are not active users.",
+    "company": "Sarvam AI",
+    "rank": 29
+  },
+  {
+    "country": "US",
+    "popularity": {
+      "monthlyWebVisitsM": null,
+      "activeUsersM": null,
+      "openrouterTokenSharePct": null
+    },
+    "flagship": {
+      "name": "AFM 3 Cloud Pro",
+      "apiId": null,
+      "released": "2026-09",
+      "type": "closed",
+      "preview": true,
+      "chatDefault": null,
+      "aaIntelligence": null
+    },
+    "notes": "Most capable server-side model behind Apple Intelligence; routed across distinct models https://machinelearning.apple.com/research/introducing-third-generation-of-apple-foundation-models. Public Siri AI beta began September on compatible devices/regions https://www.apple.com/newsroom/2026/09/major-updates-for-apples-software-platforms-are-now-available/. Daily Siri requests are not active users; no separable comparable web count.",
+    "company": "Apple",
+    "rank": 30
+  }
+]
