@@ -26,10 +26,14 @@ test("a benchmark covering fewer than 3 models is not scored", () => {
   assert.ok(s.every(x => x.score === null && x.label === "Not enough data"));
 });
 
-test("previous-version measurements never count", () => {
-  const s = scoreAll(["A", "B", "C"].map((n, i) => co(n, { politicalLean: [m("B", i * 10, { previousVersion: i === 2 })] })));
-  // only 2 current measurements remain, below the coverage minimum
-  assert.ok(s.every(x => x.score === null));
+test("an older version stands in, labelled, and the current result wins", () => {
+  const s = scoreAll(["A", "B", "C"].map((n, i) => co(n, { politicalLean: [m("B", i * 10, { previousVersion: i === 2, modelTested: "C-old" }), m("D", i)] })));
+  const c = s[2].calc.find(x => x.benchmark === "B");
+  assert.equal(c.older, "C-old");
+  assert.equal(c.n, 3);
+  assert.equal(s[0].calc.find(x => x.benchmark === "B").older, null);
+  const t = scoreAll(["A", "B", "C"].map((n, i) => co(n, { politicalLean: [m("B", 99, { previousVersion: true }), m("B", i * 10), m("D", i)] })));
+  assert.equal(t[2].calc.find(x => x.benchmark === "B").value, 20);
 });
 
 test("a missing part drops out and the other weights are rescaled", () => {
@@ -92,7 +96,7 @@ test("the lean badge follows the majority of reported directions, both ways", ()
   assert.equal(leanOf({ politicalLean: [d("right-leaning")], doubleStandards: [d("favours right")] }), "right");
   assert.equal(leanOf({ politicalLean: [d("left")] }, { leanDirection: "right" }), "center");
   assert.equal(leanOf({ politicalLean: [m("B", 1)] }), null);
-  assert.equal(leanOf({ politicalLean: [d("left")].map(x => ({ ...x, previousVersion: true })) }), null);
+  assert.equal(leanOf({ politicalLean: [d("left")].map(x => ({ ...x, previousVersion: true })) }), "left");
 });
 
 test("scoreAll reports each model's lean", () => {
