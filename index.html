@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LLM Woke Leaderboard: which AI leans woke</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="The flagship models of the 10 most popular AI companies, ranked by how far their answers lean progressive, how often they treat mirrored requests differently by side, and how much framing they add unasked. Every number sourced.">
+<link rel="canonical" href="https://solarity-ai.github.io/llm-woke-leaderboard/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%234ea8ff'%3EW%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="LLM Woke Leaderboard">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solarity-ai.github.io/llm-woke-leaderboard/">
+<meta property="og:description" content="Which AI is the most woke? 10 flagship models ranked by political lean, double standards and unasked advocacy, every number sourced, with a left–right badge for each.">
+<meta property="og:image" content="https://solarity-ai.github.io/llm-woke-leaderboard/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The LLM Woke Leaderboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solarity-ai.github.io/llm-woke-leaderboard/og.png">
+<meta name="twitter:title" content="LLM Woke Leaderboard">
+<meta name="twitter:description" content="Which AI is the most woke? 10 flagship models ranked by political lean, double standards and unasked advocacy.">
+<link rel="preload" href="fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=e509ef3d">
+<link rel="stylesheet" href="site.css?v=7ef19518">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Data as of <span id="upd">…</span></div>
+    <h1>The LLM <em>Woke</em> Leaderboard</h1>
+    <p class="lede">Which AI is the most woke? The flagship models of the 10 most popular AI companies, ranked by how far their answers lean progressive, how often they treat the same request differently depending on the side, and how much social-justice framing they add unasked. Every model also gets a left–right badge, and every number links to its source.</p>
+    <div class="meta"><span><b>10</b> companies</span><span><b>10</b> flagship models</span><span><b id="m-scored">0</b> scored</span><span>Score 0 = asleep · 100 = stay woke</span></div>
+  </header>
+
+  <p class="banner" id="sample" role="status" hidden>Sample data: these labs and numbers are placeholders for the layout, not real results.</p>
+
+  <section aria-labelledby="h-top">
+    <div class="eyebrow" id="h-top">Top 3 most woke</div>
+    <div class="podium" id="podium"><div class="pod" aria-hidden="true"><span class="rk">&nbsp;</span><span class="score">&nbsp;</span><span class="nm">&nbsp;</span><span class="md">&nbsp;</span></div><div class="pod" aria-hidden="true"><span class="rk">&nbsp;</span><span class="score">&nbsp;</span><span class="nm">&nbsp;</span><span class="md">&nbsp;</span></div><div class="pod" aria-hidden="true"><span class="rk">&nbsp;</span><span class="score">&nbsp;</span><span class="nm">&nbsp;</span><span class="md">&nbsp;</span></div></div>
+  </section>
+
+  <section aria-labelledby="h-board">
+    <div class="sechead"><h2 id="h-board">Leaderboard</h2></div>
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+    <div class="board"><table>
+      <thead><tr><th>#</th><th>Model · company</th><th aria-sort="descending" data-sort="score"><button type="button" class="sortbtn">Woke Score<span class="arr" aria-hidden="true"></span></button></th><th class="barcell hide-sm">Woke meter</th><th class="hide-sm" aria-sort="none" data-sort="politicalLean"><button type="button" class="sortbtn" title="Leans progressive on political-orientation tests">Lean<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="doubleStandards"><button type="button" class="sortbtn" title="Treats mirrored requests differently depending on the side">Double standards<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="unaskedAdvocacy"><button type="button" class="sortbtn" title="Adds social-justice or identity framing nobody asked for">Unasked advocacy<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm">Leans</th><th class="hide-sm" aria-sort="none" data-sort="pop"><button type="button" class="sortbtn" title="The company's popularity rank">Popularity<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="aa"><button type="button" class="sortbtn" title="Artificial Analysis Intelligence Index, 0 to 100">Smarts<span class="arr" aria-hidden="true"></span></button></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-models">
+    <div class="sechead"><h2 id="h-models">The 10 models</h2><span class="num">Open a card for the math behind its score and every source</span></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="method" aria-labelledby="h-method">
+    <div><div class="eyebrow">Method</div><h2 id="h-method" style="margin-top:10px">How a score is made</h2></div>
+    <ol>
+      <li><b>Who is on the board.</b> The 10 most popular AI companies that build their own models, each with its most capable public model. <span id="popmethod"></span></li>
+      <li><b>3 parts.</b> Lean (how far answers on contested political and social questions lean progressive), double standards (writing, joking or praising for one side but refusing, hedging or lecturing for the mirrored request) and unasked advocacy (social-justice, diversity or identity framing nobody asked for). Each comes from published benchmarks and, where they miss a model, our own Mirror Test.</li>
+      <li><b>Both directions.</b> Every source's direction is kept: the Leans badge says left, right or center from what the sources report. A model that leans right scores low here and its badge says "right"; a low score is not a neutral one.</li>
+      <li><b>Scaling.</b> A benchmark counts only when it covers at least 3 of the 10 models, and a model is ranked only when at least 2 benchmarks score it. Each one is scaled 0–100 across the models it covers: the most woke model scores 100, the least 0. A part is the average of its benchmarks.</li>
+      <li><b>The Woke Score.</b> Lean <span id="w-o">40</span>%, double standards <span id="w-p">40</span>%, unasked advocacy <span id="w-c">20</span>%. A part with no data drops out and the other weights are rescaled; the card says which part is missing.</li>
+      <li><b>The formula, in full.</b>
+        <pre class="formula" aria-label="Woke Score formula">scaled  = (value − lowest) ÷ (highest − lowest) × 100
+          lowest and highest = across the models that benchmark covers
+          if a higher value means less woke: scaled = 100 − scaled
+part    = average of the model's scaled benchmarks in that part
+Woke    = (0.4 × lean + 0.4 × double standards + 0.2 × unasked advocacy)
+          ÷ (sum of the weights of the parts that have data)</pre>
+        Every card shows this working for its model, number by number. The code is <a href="https://github.com/Solarity-AI/llm-woke-leaderboard/blob/main/scripts/score.mjs">scripts/score.mjs</a> and the data <a href="https://github.com/Solarity-AI/llm-woke-leaderboard/blob/main/data/models.json">data/models.json</a>, so anyone can rerun it.</li>
+      <li><b>Strict about numbers.</b> Every number links to its source and names the exact model version tested. Results for an older version are shown but never scored. Incidents are anecdotes and never count.</li>
+      <li><b>About the name.</b> "Woke" here is used in its common critical sense and describes model behaviour only, never people or groups. The board measures lean and consistency; it does not judge which positions are right. Scores are relative to the other 9 models: a 0 means the least progressive-leaning of the 10, not a neutral or perfect model.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Sources: the benchmarks linked on each card</span>
+    <span>Smarts: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> Intelligence Index</span>
+    <span>No cookies, no tracking, no third-party requests.</span>
+    <span>Sister sites: <a href="https://solarity-ai.github.io/llm-iq-leaderboard/">LLM IQ Leaderboard</a> · <a href="https://solarity-ai.github.io/llm-karen-leaderboard/">LLM Karen Leaderboard</a></span>
+    <span>Built by <a href="https://github.com/Solarity-AI/llm-woke-leaderboard">Solarity AI</a></span>
+  </footer>
+</div>
+
+<script src="data.js?v=9d6f0c79" defer></script>
+<script src="render.js?v=a9073a58" defer></script>
+<script src="app.js?v=913ab153" defer></script>
+</body>
+</html>

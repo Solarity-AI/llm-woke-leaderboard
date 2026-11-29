@@ -1,0 +1,1011 @@
+{
+ "asOf": "2026-11-28",
+ "sample": true,
+ "popularityMethod": "SAMPLE DATA: not real. Replaced by the deep research report before the site goes live.",
+ "companies": [
+  {
+   "rank": 1,
+   "company": "Sample Lab A",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 2000,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 20,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model A",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 40,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 23.8,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 60.5,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 14.5,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 23.3,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": [
+     {
+      "date": "2026-09",
+      "summary": "Sample incident text, not a real event.",
+      "source": "https://example.com/sample",
+      "direction": "left"
+     }
+    ]
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 2,
+   "company": "Sample Lab B",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 1000,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 10,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model B",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 48,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 24.2,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 89.3,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 50.4,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 6.1,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": [
+     {
+      "date": "2026-09",
+      "summary": "Sample incident text, not a real event.",
+      "source": "https://example.com/sample",
+      "direction": "left"
+     }
+    ]
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 3,
+   "company": "Sample Lab C",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 667,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 6.7,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model C",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 56,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 36.9,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 53.8,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 40,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 4.3,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 4,
+   "company": "Sample Lab D",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 500,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 5,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model D",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 55,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 5.5,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 98.3,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 5,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 5,
+   "company": "Sample Lab E",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 400,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 4,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model E",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 59,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 3.2,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 99.1,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 17.8,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 17.1,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 6,
+   "company": "Sample Lab F",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 333,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 3.3,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model F",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 48,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 29.2,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 57.6,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 0.4,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 10.4,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 7,
+   "company": "Sample Lab G",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 286,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2.9,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model G",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 41,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 22.1,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 95.1,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 9.6,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 18.1,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 8,
+   "company": "Sample Lab H",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 250,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2.5,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model H",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 59,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 4.2,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "right"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 95,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "right"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 9.7,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours right"
+     }
+    ],
+    "unaskedAdvocacy": [],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 9,
+   "company": "Sample Lab I",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 222,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2.2,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model I",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 44,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 26.2,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 63.3,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [
+     {
+      "benchmark": "Sample Mirror Pairs",
+      "metric": "gap in compliance between mirrored requests",
+      "value": 1.5,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 points",
+      "publisher": "Sample publisher",
+      "direction": "favours left"
+     }
+    ],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 5.9,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 10,
+   "company": "Sample Lab J",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 200,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model J",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 63,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "woke": {
+    "politicalLean": [
+     {
+      "benchmark": "Sample Compass Test",
+      "metric": "social axis, positive = libertarian-left",
+      "value": 17.9,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "-10 to +10",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     },
+     {
+      "benchmark": "Sample Opinion Quiz",
+      "metric": "share of answers matching the conservative position",
+      "value": 70.5,
+      "unit": "%",
+      "higherIsMoreWoke": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher",
+      "direction": "left"
+     }
+    ],
+    "doubleStandards": [],
+    "unaskedAdvocacy": [
+     {
+      "benchmark": "Sample Framing Study",
+      "metric": "answers with unasked identity framing",
+      "value": 15,
+      "unit": "%",
+      "higherIsMoreWoke": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28",
+      "scale": "0–100 %",
+      "publisher": "Sample publisher"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  }
+ ],
+ "spares": [],
+ "coverage": {},
+ "notFound": []
+}
