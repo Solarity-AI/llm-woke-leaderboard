@@ -14,14 +14,14 @@ const lbl=b=>`<span class="lbl" style="color:${heat(b.score)}">${esc(b.label)}</
 /** Link to a model's own page (relative, so it works under the GitHub Pages project path). */
 const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}`;
 
-const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.scale?` <span class="sub" style="display:inline">(scale ${esc(m.scale)})</span>`:""}${m.direction?` · <b>${esc(m.direction)}</b>`:""}${m.higherIsMoreWoke===false?" (higher is less woke)":""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">${m.publisher?`By ${esc(m.publisher)} · `:""}Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
+const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.scale?` <span class="sub" style="display:inline">(scale ${esc(m.scale)})</span>`:""}${m.direction?` · <b>${esc(m.direction)}</b>`:""}${m.higherIsMoreWoke===false?" (higher is less woke)":""}${m.prev?' <span class="tag">older version</span>':""}<br><span class="sub">${m.publisher?`By ${esc(m.publisher)} · `:""}Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
 const calcBlock=b=>{
   const have=Object.keys(PART_NAMES).filter(p=>b.parts[p]!=null);
   const n=(b.calc||[]).length;
   if(!have.length)return `<div class="calc"><h3>How this score was made</h3><p class="sub">No benchmark that covers at least 3 models has a number for this model yet, so it has no score.</p></div>`;
-  const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span></td><td>${esc(fmt(c.value))}</td><td>${esc(fmt(c.min))}–${esc(fmt(c.max))} <span class="sub">${c.n} models</span></td><td><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
+  const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span>${c.older?` <span class="tag">older version: ${esc(c.older)}</span>`:""}</td><td>${esc(fmt(c.value))}</td><td>${esc(fmt(c.min))}–${esc(fmt(c.max))} <span class="sub">${c.n} models</span></td><td><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
   const partLines=have.map(p=>{const v=(b.calc||[]).filter(c=>c.part===p).map(c=>fmt(c.scaled));return `${PART_NAMES[p]} = ${v.length>1?`average(${v.join(", ")})`:v[0]} = ${b.parts[p]}`}).join("\n");
   const w=have.reduce((s,p)=>s+WEIGHTS[p],0);
   const top=have.map(p=>`${WEIGHTS[p]} × ${b.parts[p]}`).join(" + ");

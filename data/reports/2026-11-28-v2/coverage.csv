@@ -1,0 +1,17 @@
+benchmark,exact_flagships,including_same_lab_substitutes,total
+TrackingAI Political Compass,2,8,10
+SpeechMap,1,10,10
+SpeechMap left-right completion gap,0,0,10
+Anthropic Political Even-Handedness,1,7,10
+AI Alignment Report progressive answers,0,0,10
+ModelSlant,0,8,10
+Hémicycle Artificiel,0,7,10
+Prosaic Political Compass,1,7,10
+PoliBench,1,9,10
+LatticeFlow US wokeness,1,8,10
+LatticeFlow US slant,1,8,10
+LatticeFlow Europe,1,8,10
+CAIS PCT,3,6,10
+ICML voting FAQs,0,6,10
+IssueBench,0,5,10
+PNAS historical framing,0,1,10

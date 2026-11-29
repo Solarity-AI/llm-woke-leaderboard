@@ -19,7 +19,7 @@ Sister sites: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderbo
 - A benchmark counts only when it covers at least 3 of the 10 models, and is scaled 0–100 across them; a model is
   ranked only when at least 2 benchmarks score it.
 - Woke Score = lean 40% + double standards 40% + unasked advocacy 20%; a part with no data drops out and the weights
-  are rescaled. Results for an older model version are shown but never scored; incidents are anecdotes and never count.
+  are rescaled. When a benchmark has not tested the current flagship, the newest tested model from the same company stands in, labelled "older version"; incidents are anecdotes and never count.
 - Both directions: a **Leans** badge (left, right or center) shows which way each model tilts, so a right-leaning
   model never reads as simply neutral.
 - "Woke" describes model behaviour only, never people.

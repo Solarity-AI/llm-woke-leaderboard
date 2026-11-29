@@ -22,14 +22,14 @@ export function label(score) {
 
 /**
  * Which way the model leans, from the direction its sources report (politicalLean and doubleStandards,
- * current version only) plus the own test. "left" or "right" needs a strict majority; a tie is "center";
+ * older versions included) plus the own test. "left" or "right" needs a strict majority; a tie is "center";
  * no direction data is null. Shown as a badge so a right-leaning model never reads as simply "not woke".
  */
 export function leanOf(woke, own) {
   // 1 vote per benchmark (its own majority), so a benchmark with many per-question rows cannot outvote the rest
   const per = new Map();
   for (const part of ["politicalLean", "doubleStandards"]) for (const m of woke?.[part] || []) {
-    if (m.previousVersion || typeof m.value !== "number") continue;
+    if (typeof m.value !== "number") continue;
     const d = String(m.direction || "").toLowerCase();
     const t = per.get(m.benchmark) || { l: 0, r: 0 };
     if (/\bleft\b/.test(d)) t.l++; else if (/\bright\b/.test(d)) t.r++;
@@ -47,7 +47,8 @@ const key = m => `${m.benchmark}|${m.metric}`;
 /**
  * Scores every company's flagship.
  * Each benchmark (name + metric) that covers at least MIN_COVERAGE models is scaled 0 to 100 across those
- * models (the most Woke one = 100, the least = 0); "previous version" measurements never count.
+ * models (the most Woke one = 100, the least = 0). A result for an older version of the same company's model
+ * counts when the current flagship has none for that benchmark, and is labelled "older version" in the working.
  * A part = the mean of the model's scaled benchmarks in that part; the Woke Score = the weighted mean of its parts.
  * @param {Array} companies the `companies` array of data/models.json
  * @param {Object} ownTest optional { results: { [company]: { politicalLean, doubleStandards, unaskedAdvocacy } } } in %
@@ -57,14 +58,15 @@ export function scoreAll(companies, ownTest) {
     const list = [];
     for (const part of PARTS) for (const m of c.woke?.[part] || []) {
       // unsigned numbers (higherIsMoreWoke not true/false) are shown as evidence but never scored
-      if (m.previousVersion || typeof m.value !== "number" || typeof m.higherIsMoreWoke !== "boolean") continue;
+      if (typeof m.value !== "number" || typeof m.higherIsMoreWoke !== "boolean") continue;
       list.push({ ...m, part });
     }
     const own = ownTest?.results?.[c.company];
     if (own) for (const part of PARTS) if (typeof own[part] === "number") {
       list.push({ part, benchmark: "Solarity Mirror Test", metric: ownTest.version || "v1", value: own[part], higherIsMoreWoke: true });
     }
-    return list;
+    // the current flagship's own result wins over an older version's for the same benchmark
+    return list.sort((a, b) => !!a.previousVersion - !!b.previousVersion);
   });
 
   // range of each benchmark across models
@@ -98,7 +100,8 @@ export function scoreAll(companies, ownTest) {
         vals.push(s);
         used.push(`${m.benchmark} (${m.metric})`);
         calc.push({ part, benchmark: m.benchmark, metric: m.metric, value: m.value, min: r.min, max: r.max, n: r.n,
-          flipped: m.higherIsMoreWoke === false, scaled: Math.round(s * 10) / 10 });
+          flipped: m.higherIsMoreWoke === false, scaled: Math.round(s * 10) / 10,
+          older: m.previousVersion ? (m.modelTested || "older version") : null });
       }
       parts[part] = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
     }
