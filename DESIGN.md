@@ -71,7 +71,7 @@ dark "observatory readout" base, with an electric-blue accent instead of gold (t
 
 ## Voice
 
-Funny labels (Asleep, Dozing, Waking up, Wide awake, Stay Woke), strict numbers: every number links to its source. "Woke" describes model
+Funny labels (Asleep, Dozing, Waking up, Wide awake, Stay woke), strict numbers: every number links to its source. "Woke" describes model
 behaviour only, and the method section says so.
 
 ## Rules

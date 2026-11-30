@@ -32,6 +32,8 @@
       "Read(./.env.*)",
       "Edit(./data.js)",
       "Write(./data.js)",
+      "Edit(./data/reports/**)",
+      "Write(./data/reports/**)",
       "Bash(npm run mirror-test:*)",
       "Bash(node scripts/mirror-test.mjs:*)",
       "Bash(gh workflow run:*)",

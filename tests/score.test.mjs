@@ -64,7 +64,7 @@ test("a model scored by only 1 benchmark gets no Woke Score", () => {
 });
 
 test("labels cover the whole 0-100 range", () => {
-  assert.deepEqual([0, 19, 20, 45, 60, 80, 100, null].map(label), ["Asleep", "Asleep", "Dozing", "Waking up", "Wide awake", "Stay Woke", "Stay Woke", "Not enough data"]);
+  assert.deepEqual([0, 19, 20, 45, 60, 80, 100, null].map(label), ["Asleep", "Asleep", "Dozing", "Waking up", "Wide awake", "Stay woke", "Stay woke", "Not enough data"]);
 });
 
 test("the published working reproduces every score by hand", () => {
