@@ -23,6 +23,8 @@ const lbl=b=>`<span class="lbl" style="--c:${heat(b.score)}">${esc(b.label)}</sp
 const scaleKey=s=>`<span class="scale"><span>0 asleep</span><span class="scale-bar" aria-hidden="true">${s==null?"":`<b style="left:${s}%"></b>`}</span><span>100 stay woke</span></span>`;
 /** Link to a model's own page (relative, so it works under the GitHub Pages project path). */
 const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}`;
+/** The id of a model's row in the board table: the board sets it, a model page's back link lands on it (`./#row-<slug>`). */
+const rowId=b=>`row-${b.slug}`;
 
 /** Parts no model on the board has a scored number for; the board leaves their columns out until one does. */
 const emptyParts=board=>Object.keys(PART_NAMES).filter(p=>board.every(b=>b.parts[p]==null));

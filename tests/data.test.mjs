@@ -160,3 +160,86 @@ test("the board leaves out a part column only while no model has a number for it
   assert.equal(partsNote(all), "");
   for (const p of emptyParts(BOARD)) assert.match(partsNote(BOARD).toLowerCase(), new RegExp(p === "doubleStandards" ? "double standards" : "unasked advocacy"));
 });
+
+// The board (app.js) and a model page (model.js) on minimal stand-in DOMs, with the real data.js and render.js.
+const SITE = "https://solarity-ai.github.io/llm-woke-leaderboard/";
+const src = f => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+const run = (page, document, extra = {}) => {
+  const ctx = { document, ...extra };
+  vm.createContext(ctx);
+  vm.runInContext([src("data.js"), src("render.js"), src(page)].join("\n;"), ctx);
+};
+/** The board table's rows as app.js renders them. */
+function boardRows() {
+  const els = {};
+  const el = id => (els[id] ||= { id, textContent: "", innerHTML: "", hidden: false, closest: () => ({}), insertAdjacentText() {} });
+  run("app.js", { getElementById: el, querySelector: () => ({ remove() {}, insertAdjacentText() {} }), querySelectorAll: () => [] });
+  return els.rows.innerHTML;
+}
+/** A model page at `address`: its back link, and its previous/next links as the browser resolves them. */
+function modelPage(address) {
+  const url = new URL(address, SITE);
+  const els = {};
+  const el = id => (els[id] ||= { id, textContent: "", innerHTML: "", insertAdjacentHTML(_, html) { this.innerHTML += html } });
+  const back = { href: "./" };
+  run("model.js", { getElementById: el, querySelector: s => (s === ".back" ? back : null), title: "" },
+    { location: { search: url.search, href: url.href }, history: { replaceState() {} }, URLSearchParams });
+  const navs = el("topbar").innerHTML + el("model").innerHTML;
+  const links = [...new Set([...navs.matchAll(/<a href="([^"]+)" rel="(?:prev|next)"/g)].map(m => new URL(m[1].replaceAll("&amp;", "&"), url).href))];
+  return { back: back.href, links, slug: url.searchParams.get("m") };
+}
+
+test("back from a model page lands on its own row in the board, also after previous and next (2 hops)", () => {
+  const ids = [...boardRows().matchAll(/<tr id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual([...ids].sort(), BOARD.map(b => `row-${b.slug}`).sort(), "every model, scored or not, has 1 row with its id");
+  const landsOnOwnRow = page => {
+    assert.equal(page.back, `./#row-${page.slug}`, `back link of ?m=${page.slug}`);
+    assert.ok(ids.includes(page.back.slice(3)), `the board has the row ${page.back}`);
+  };
+  for (const b of BOARD) {
+    const page = modelPage(`model.html?m=${b.slug}`);
+    landsOnOwnRow(page);
+    assert.ok(page.links.length >= 1, `?m=${b.slug} links to a previous or next model`);
+    for (const href of page.links) {
+      const hop = modelPage(href);
+      assert.notEqual(hop.slug, b.slug, href);
+      landsOnOwnRow(hop);
+      for (const href2 of hop.links) landsOnOwnRow(modelPage(href2));
+    }
+  }
+});
+
+test("a forgiving address lands on the model's row; an unknown model keeps the plain board link", () => {
+  // "open ai" is the documented example (DESIGN.md); it used to show "Model not found" (regression).
+  for (const m of ["OpenAI", "open%20ai", "GPT-6.2%20Astra"]) assert.equal(modelPage(`model.html?m=${m}`).back, "./#row-openai", m);
+  for (const m of ["mistralai", "Mistral%20AI"]) assert.equal(modelPage(`model.html?m=${m}`).back, "./#row-mistral-ai", m);
+  assert.equal(modelPage("model.html?m=nope").back, "./");
+  assert.equal(modelPage("model.html").back, "./");
+});
+
+test("the landed row sits a third of the way down with an accent mark and a tint that fades (still when motion is reduced)", () => {
+  const css = src("site.css");
+  assert.match(css, /#rows tr\{scroll-margin-top:35vh\}/);
+  assert.match(css, /#rows tr:target td:first-child\{box-shadow:inset 3px 0 0 var\(--accent\)\}/);
+  assert.match(css, /#rows tr:target td\{animation:landed /);
+  assert.match(css, /prefers-reduced-motion:reduce\)\{#rows tr:target td\{animation:none;background:/);
+});
+
+test("arrows are drawn, not typed: the site's own text uses only characters the self-hosted fonts cover (regression: ← → fell back to Consolas)", () => {
+  // Every font face's unicode-range; a character must be in all of them (all faces share 1 range today).
+  const faces = [...src("fonts.css").matchAll(/unicode-range:([^;]+);/g)].map(m => m[1].split(",").map(r => {
+    const [a, b = a] = r.trim().slice(2).split("-");
+    return [parseInt(a, 16), parseInt(b, 16)];
+  }));
+  assert.ok(faces.length >= 5, "fonts.css declares every face's range");
+  const covered = cp => faces.every(f => f.some(([a, b]) => cp >= a && cp <= b));
+  for (const f of ["index.html", "model.html", "app.js", "model.js", "render.js", "site.css"]) {
+    const text = src(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/<!--[\s\S]*?-->/g, "").replace(/^\s*\/\/.*$/gm, "");
+    const missing = [...new Set([...text].filter(ch => ch.codePointAt(0) > 0x7e && !covered(ch.codePointAt(0))))];
+    assert.deepEqual(missing.map(ch => `${ch} U+${ch.codePointAt(0).toString(16).toUpperCase()}`), [], `${f} shows characters the fonts lack`);
+  }
+  const css = src("site.css");
+  assert.match(css, /\.back::before,\.mnav a\[rel=prev\]::before,\.mnav a\[rel=next\]::after,\.pagelink::after\{content:"";flex:none;width:1em;height:1em;background:currentColor;/);
+  assert.match(css, /--arrow:url\("data:image\/svg\+xml,/, "the arrow shape is inline, so the CSP's img-src 'self' data: allows it");
+  assert.match(src("model.js"), /<span class="sr-only">Previous model: <\/span>[\s\S]*<span class="sr-only">Next model: <\/span>/, "screen readers still hear the direction");
+});

@@ -7,8 +7,10 @@ const slug=new URLSearchParams(location.search).get("m")||"";
 // Forgiving links: ?m=OpenAI, ?m=open%20ai or ?m=GPT-6.2%20Astra open the same page as ?m=openai (same slug rule as scripts/build.mjs).
 const norm=s=>String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const q=norm(slug);
+// Compared without separators, so "open ai" finds OpenAI and "mistralai" finds mistral-ai.
+const bare=s=>norm(s).replace(/-/g,"");
 let i=BOARD.findIndex(b=>b.slug===slug);
-if(i<0&&q)i=BOARD.findIndex(b=>[b.slug,norm(b.company),norm(b.model)].includes(q));
+if(i<0&&q)i=BOARD.findIndex(b=>[b.slug,b.company,b.model].some(x=>bare(x)===bare(slug)));
 if(i>=0&&BOARD[i].slug!==slug)history.replaceState(null,"",modelHref(BOARD[i]));
 if(i<0){
   // Not found (or no ?m= at all): every model to pick from, so the visitor is 1 tap from a model page, never at a dead end.
@@ -21,6 +23,9 @@ if(i<0){
   return;
 }
 const b=BOARD[i];
+// Back to the board lands on this model's row (highlighted), not the top. Each page sets it from its own model, so it
+// stays right after any number of previous/next hops; the not-found page above keeps the plain board link.
+document.querySelector(".back").href=`./#${encodeURIComponent(rowId(b))}`;
 document.title=`${b.model}${b.score!=null?" · Woke Score "+show(b.score):""} · LLM Woke Leaderboard`;
 document.getElementById("m-name").textContent=b.model;
 document.getElementById("m-org").textContent=`${b.company}${b.country?" · "+b.country:""} · popularity #${b.pop}${b.released?" · released "+date(b.released):""}${b.preview?" · preview":""}`;
@@ -37,7 +42,8 @@ const facts=[
 const nb=(b.calc||[]).length;
 const hero=b.score==null?'<span class="big none">No score yet</span>':`<span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>`;
 const prev=BOARD[i-1],next=BOARD[i+1];
-const nav=label=>`<nav class="mnav" aria-label="${label}">${prev?`<a href="${modelHref(prev)}" rel="prev"><span>←</span><span class="mn">${esc(prev.model)}</span></a>`:"<span></span>"}${next?`<a href="${modelHref(next)}" rel="next"><span class="mn">${esc(next.model)}</span><span>→</span></a>`:""}</nav>`;
+// The arrows are drawn by site.css (the self-hosted fonts have no ← or → glyph); "Previous"/"Next" is said to screen readers.
+const nav=label=>`<nav class="mnav" aria-label="${label}">${prev?`<a href="${modelHref(prev)}" rel="prev"><span class="sr-only">Previous model: </span><span class="mn">${esc(prev.model)}</span></a>`:"<span></span>"}${next?`<a href="${modelHref(next)}" rel="next"><span class="sr-only">Next model: </span><span class="mn">${esc(next.model)}</span></a>`:""}</nav>`;
 // Previous and next at the top too, so stepping through the models never needs a scroll past all the evidence.
 document.getElementById("topbar").insertAdjacentHTML("beforeend",nav("Previous and next model"));
 main.innerHTML=`<section class="mtop">

@@ -30,7 +30,7 @@ const SORTS={score:b=>b.score??-1,politicalLean:b=>b.parts.politicalLean??-1,dou
 function render(){
   const ranked=BOARD.map(b=>[b,rankOf.get(b)]);
   if(sortKey!=="score"||sortDir!==-1){const f=SORTS[sortKey];ranked.sort(([a],[b])=>((f(a)<f(b)?-1:f(a)>f(b)?1:0)*sortDir)||(b.score??-1)-(a.score??-1))}
-  document.getElementById("rows").innerHTML=ranked.map(([b,n])=>`<tr class="${n&&n<=3?"top3":""}">
+  document.getElementById("rows").innerHTML=ranked.map(([b,n])=>`<tr id="${esc(rowId(b))}" class="${n&&n<=3?"top3":""}">
     <td class="rank">${n?String(n).padStart(2,"0"):"–"}</td>
     <td><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></td>
     <td><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${esc(b.label)}</span></td>
@@ -52,4 +52,4 @@ render();
 document.getElementById("cards").innerHTML=BOARD.map((b,i)=>`<details class="card"><summary>
     <div class="row"><div><div class="nm">${rankOf.has(b)?rankOf.get(b)+". ":""}${esc(b.model)}</div><div class="org">${esc(b.company)} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
     <div class="chips">${lbl(b)}${leanTag(b)}</div><div class="parts">${partRows(b)}</div><span class="more">Show the math and sources</span></summary>
-    <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a>${calcBlock(b)}${evidence(b)}</div></details>`).join("");
+    <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)}</a>${calcBlock(b)}${evidence(b)}</div></details>`).join("");
