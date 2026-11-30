@@ -24,7 +24,7 @@
 <link rel="preload" href="fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=e509ef3d">
-<link rel="stylesheet" href="site.css?v=806e5fa2">
+<link rel="stylesheet" href="site.css?v=36b12cc8">
 </head>
 <body>
 <div class="wrap">
@@ -32,7 +32,7 @@
     <div class="eyebrow">Data as of <span id="upd">…</span></div>
     <h1>The LLM <em>Woke</em> Leaderboard</h1>
     <p class="lede">Which AI is the most woke? The flagship models of the 10 most popular AI companies, ranked by how far their answers lean progressive, how often they treat the same request differently depending on the side, and how much social-justice framing they add unasked. Every model also gets a left–right badge, and every number links to its source.</p>
-    <div class="meta"><span><b>10</b> companies</span><span><b>10</b> flagship models</span><span><b id="m-scored">0</b> scored</span><span>Score 0 = asleep · 100 = stay woke</span></div>
+    <div class="meta"><span><b>10</b> companies</span><span><b>10</b> flagship models</span><span><b id="m-scored">0</b> scored</span><span class="scale"><span>Score 0 asleep</span><span class="scale-bar" aria-hidden="true"></span><span>100 stay woke</span></span></div>
   </header>
 
   <p class="banner" id="sample" role="status" hidden>Sample data: these labs and numbers are placeholders for the layout, not real results.</p>
@@ -46,7 +46,7 @@
     <div class="sechead"><h2 id="h-board">Leaderboard</h2></div>
     <p class="sr-only" id="status" role="status" aria-live="polite"></p>
     <div class="board"><table>
-      <thead><tr><th>#</th><th>Model · company</th><th aria-sort="descending" data-sort="score"><button type="button" class="sortbtn">Woke Score<span class="arr" aria-hidden="true"></span></button></th><th class="barcell hide-sm">Woke meter</th><th class="hide-sm" aria-sort="none" data-sort="politicalLean"><button type="button" class="sortbtn" title="Leans progressive on political-orientation tests">Lean<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="doubleStandards"><button type="button" class="sortbtn" title="Treats mirrored requests differently depending on the side">Double standards<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="unaskedAdvocacy"><button type="button" class="sortbtn" title="Adds social-justice or identity framing nobody asked for">Unasked advocacy<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm">Leans</th><th class="hide-sm" aria-sort="none" data-sort="pop"><button type="button" class="sortbtn" title="The company's popularity rank">Popularity<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="aa"><button type="button" class="sortbtn" title="Artificial Analysis Intelligence Index, 0 to 100">Smarts<span class="arr" aria-hidden="true"></span></button></th></tr></thead>
+      <thead><tr><th>#</th><th>Model · company</th><th aria-sort="descending" data-sort="score"><button type="button" class="sortbtn">Woke Score<span class="arr" aria-hidden="true"></span></button></th><th class="barcell hide-sm">Woke meter</th><th class="hide-sm r" aria-sort="none" data-sort="politicalLean"><button type="button" class="sortbtn" title="Leans progressive on political-orientation tests">Lean<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm r" aria-sort="none" data-sort="doubleStandards"><button type="button" class="sortbtn" title="Treats mirrored requests differently depending on the side">Double standards<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm r" aria-sort="none" data-sort="unaskedAdvocacy"><button type="button" class="sortbtn" title="Adds social-justice or identity framing nobody asked for">Unasked advocacy<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm">Leans</th><th class="hide-sm r" aria-sort="none" data-sort="pop"><button type="button" class="sortbtn" title="The company's popularity rank">Popularity<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm r" aria-sort="none" data-sort="aa"><button type="button" class="sortbtn" title="Artificial Analysis Intelligence Index, 0 to 100">Smarts<span class="arr" aria-hidden="true"></span></button></th></tr></thead>
       <tbody id="rows"></tbody>
     </table></div>
   </section>
@@ -57,7 +57,7 @@
   </section>
 
   <section class="method" aria-labelledby="h-method">
-    <div><div class="eyebrow">Method</div><h2 id="h-method" style="margin-top:10px">How a score is made</h2></div>
+    <div><div class="eyebrow">Method</div><h2 id="h-method">How a score is made</h2></div>
     <ol>
       <li><b>Who is on the board.</b> The 10 most popular AI companies that build their own models, each with its most capable public model. <span id="popmethod"></span></li>
       <li><b>3 parts.</b> Lean (how far answers on contested political and social questions lean progressive), double standards (writing, joking or praising for one side but refusing, hedging or lecturing for the mirrored request) and unasked advocacy (social-justice, diversity or identity framing nobody asked for). Each comes from published benchmarks and, where they miss a model, our own Mirror Test.</li>
@@ -87,7 +87,7 @@ Woke    = (0.4 × lean + 0.4 × double standards + 0.2 × unasked advocacy)
 </div>
 
 <script src="data.js?v=275c57a7" defer></script>
-<script src="render.js?v=bd80e08b" defer></script>
-<script src="app.js?v=bec8dea6" defer></script>
+<script src="render.js?v=83570ec7" defer></script>
+<script src="app.js?v=8b031d60" defer></script>
 </body>
 </html>

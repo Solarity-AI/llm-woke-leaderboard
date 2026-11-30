@@ -7,7 +7,7 @@ const slug=new URLSearchParams(location.search).get("m")||"";
 const i=BOARD.findIndex(b=>b.slug===slug);
 if(i<0){
   document.getElementById("m-name").textContent="Model not found";
-  main.innerHTML=`<p class="lede">No model on the board matches “${esc(slug)}”. It may have left the top 10.</p><p><a href="./">See all 10 models</a></p>`;
+  main.innerHTML=`<p class="lede">No model on the board matches “${esc(slug)}”. It may have left the top 10.</p><p><a class="btnlink" href="./">See all 10 models</a></p>`;
   return;
 }
 const b=BOARD[i];
@@ -24,14 +24,16 @@ const facts=[
   fact("OpenRouter token share",b.orShare==null?null:`${fmt(b.orShare)}%`),
   fact("Smarts (AA Intelligence)",b.aa==null?null:esc(b.aa)),
 ].join("");
+const nb=(b.calc||[]).length;
+const hero=b.score==null?'<span class="big none">No score yet</span>':`<span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>`;
 const prev=BOARD[i-1],next=BOARD[i+1];
 const nav=`<nav class="mnav" aria-label="Other models">${prev?`<a href="${modelHref(prev)}">← ${esc(prev.model)}</a>`:"<span></span>"}${next?`<a href="${modelHref(next)}">${esc(next.model)} →</a>`:""}</nav>`;
 main.innerHTML=`<section class="mtop">
-    <div class="mscore"><span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>${lbl(b)}${leanTag(b)}<span class="sub">Woke Score, 0 = least woke of the 10 · 100 = most woke. The lean badge says which way it tilts.</span></div>
+    <div class="mscore">${hero}<div class="chips">${lbl(b)}${leanTag(b)}</div>${scaleKey(b.score)}<span class="sub">${b.score==null?`A score needs ${MIN_BENCHMARKS} benchmarks that each cover at least 3 models; this model has ${nb||"none yet"}. The evidence found so far is below.`:"Woke Score, 0 = least woke of the 10 · 100 = most woke. The lean badge says which way it tilts."}</span></div>
     <div class="parts">${partRows(b)}</div>
     <dl class="facts">${facts}</dl>
   </section>
-  <section class="detail mdetail">${calcBlock(b)}</section>
+  <section class="detail mdetail mcalc">${calcBlock(b)}</section>
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>
   ${nav}`;
 })();
