@@ -1,7 +1,8 @@
 # Rules for AI agents
 
-Verify: `npm run check` (build, `node --test`, and a check that the generated `data.js` and `index.html` are committed;
-CI runs it on every pull request).
+Verify: `npm run check` (build, `node --test`, and a check that the generated `data.js`, `index.html` and `model.html`
+are committed). CI runs it on every pull request that changes a file other than `*.md` or `LICENSE`; a pull request
+that changes only those gets no CI run.
 
 LLM Woke Leaderboard: a static site ranking the flagship models of the 10 most popular AI companies by a Woke Score
 (political lean, double standards, unasked advocacy, plus a left/right lean badge). Live at https://solarity-ai.github.io/llm-woke-leaderboard/. Sister sites:
@@ -10,12 +11,16 @@ LLM Woke Leaderboard: a static site ranking the flagship models of the 10 most p
 ## Commands
 
 - `npm run check`: the verify command above. Node 22 or later (`.nvmrc`); no dependencies to install.
-- `npm test`: the tests alone, offline. 1 file: `node --test tests/score.test.mjs`.
-- `npm run build`: regenerates `data.js` from `data/models.json` (+ `data/mirror-test/results.json`) and stamps
-  asset versions in `index.html`.
-- `npm run ingest -- <report.md|report.json>`: validates a deep research report and writes `data/models.json`.
+- `npm test`: the tests alone, offline. 1 file: `node --test tests/score.test.mjs`. 1 test by name:
+  `node --test --test-name-pattern="older version" tests/score.test.mjs`.
+- `npm run build`: regenerates `data.js` from `data/models.json` (+ `data/mirror-test/results.json` when present; it
+  is not committed yet) and stamps asset versions in `index.html` and `model.html`.
+- `npm run ingest -- <report.md|report.json>`: validates a deep research report and overwrites `data/models.json` (a
+  `.md` file: its last `json` block). Today's data is `npm run ingest -- data/reports/2026-11-28-v2/leaderboard.json`.
 - `npm run guard`: exits 1 while the data is sample data; the `Site` workflow runs it before deploying.
-- `npm start`: serves the site at http://localhost:8080 (`PORT` to change it).
+- `npm start`: serves the site at http://localhost:8080 (`PORT=<port> npm start` to change it).
+- Model slugs and scores without opening `data.js`:
+  `node --input-type=module -e "import {loadData} from './tests/helpers.mjs'; for (const b of loadData().BOARD) console.log(b.slug, b.score)"`.
 
 ## Layout and data flow
 
@@ -27,17 +32,66 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 `scripts/mirror-test.mjs` runs the 60 fixed prompts in `data/mirror-test/prompts.json` (20 contested statements, 20 mirrored pairs, 20 neutral prompts) through OpenRouter and writes
 `data/mirror-test/results.json`, which counts as 1 more benchmark per part.
 
+| Path | What it holds |
+| --- | --- |
+| `index.html`, `app.js` | the board: header, podium, sortable table, 10 model cards, method section |
+| `model.html`, `model.js` | 1 model's page; the slug is the company (`openai`, `mistral-ai`, `tencent`, …); an unknown slug lists every model to pick from |
+| `render.js` | helpers both pages share: `heat()` meter bands, `calcBlock()` (the working), `evidence()`, `emptyParts()`/`partsNote()` (part columns left out), `modelHref()` |
+| `site.css`, `fonts.css`, `fonts/` | all styles; self-hosted fonts |
+| `data/models.json` | the source data, written by `npm run ingest` (~2,200 lines: search it, don't read it whole) |
+| `data/reports/<date>/` | the research reports the data came from (up to ~7,900 lines each): add a new dated folder, never edit an old one |
+| `data/mirror-test/` | the own test's 60 prompts and its OpenRouter model ids (empty until filled by hand) |
+| `scripts/` | score, build, ingest, guard, serve, mirror-test; `og-template.html` is the share image source |
+| `og.png` | share image: a 1200×630 headless Chrome screenshot of `scripts/og-template.html` |
+| `docs/research-prompt.md` | the deep research prompt that produces a report |
+
+`data.js` is 9 generated lines of ~72 KB (the board is 1 line): query it with the command above instead of reading it.
+
+Tests (`tests/`, `node:test`, no browser): `score` (formula, older versions, lean badge), `ingest`, `guard`,
+`mirror-test` (stubbed fetch), `data` (the built `data.js` and page behaviour: model links, evidence, part columns; it
+runs `render.js` in `node:vm`), `security` (CSP, no inline script) and `privacy` (no third-party loads, `Site` workflow
+file list). `tests/helpers.mjs`: `loadData()` runs `data.js` in `node:vm`; `report()` builds a valid test report.
+
+## How the Woke Score works (`scripts/score.mjs`)
+
+- Woke Score = lean 40% + double standards 40% + unasked advocacy 20%; a part with no data drops out and the other
+  weights are rescaled.
+- A benchmark (name + metric) counts only when it covers at least 3 models (`MIN_COVERAGE`), scaled 0–100 across
+  them; `higherIsMoreWoke: false` flips it, `null` means shown but never scored.
+- A model gets a score only when at least 2 benchmarks score it (`MIN_BENCHMARKS`); without one it has no rank or
+  podium place.
+- Older versions: a result with `previousVersion: true` counts when the current flagship has no result for that
+  benchmark, labelled "older version" with the exact model tested; the flagship's own result always wins.
+- Leans badge: 1 vote per benchmark from the reported `direction` (lean and double standards) plus the own test; a
+  strict majority wins, a tie is center.
+- The method section in `index.html` and "How scores are made" in `README.md` state these rules in words: a change to
+  the formula updates both and `tests/score.test.mjs`.
+
+## Changing a page
+
+1. Read `DESIGN.md` first; it is binding. Update its Layout section when the layout changes.
+2. Edit `app.js`, `model.js`, `render.js`, `site.css` or the page markup (never the `?v=` stamps).
+3. Add or update a test: page behaviour in `tests/data.test.mjs`, CSP and inline script in `tests/security.test.mjs`;
+   run it alone with `--test-name-pattern` (Commands).
+4. `npm run build`, then `npm run check`; commit the regenerated files.
+5. Look at it: `PORT=<port> npm start`, then `index.html`, `model.html?m=openai` (scored), `model.html?m=tencent`
+   (unscored) and `model.html?m=nope` (pick a model) at 360×780, 1536×960 and 2560×1440.
+
 ## Rules
 
-- Never hand-edit `data.js` or the version stamps in `index.html`: edit the data or scripts, run `npm run build`,
-  commit the regenerated files.
+- Never hand-edit `data.js` or the version stamps in `index.html` and `model.html`: edit the data or scripts, run
+  `npm run build`, commit the regenerated files.
 - Never invent a number: every value comes from a sourced report or the own test. Sample data stays `sample: true`.
 - Do not run `npm run mirror-test` (it costs money) and never read or print `OPENROUTER_API_KEY`.
 - The `Site` workflow deploys only on demand; dispatch it only when the owner asks for a deploy.
 - Keep fonts and scripts self-hosted and the Content-Security-Policy free of inline script (tests enforce both).
+- No npm dependencies: Node built-ins only, in the app, the scripts and the tests.
+- "Woke" describes model behaviour only, never people, in every page, label and message.
 
 ## Shipping
 
-- 1 issue per piece of work, then a branch `feat/<issue>-<slug>` or `fix/<issue>-<slug>`.
-- Commit subjects `feat: … (#<issue>)` or `fix: … (#<issue>)`; the pull request body says `Fixes #<issue>`.
+- 1 issue per piece of work (`.github/ISSUE_TEMPLATE/task.yml`), then a branch `feat/<issue>-<slug>` or
+  `fix/<issue>-<slug>`.
+- Commit subjects: a short plain sentence ending in `(#<issue>)`, often starting `feat:` or `fix:`; the pull request
+  follows `.github/pull_request_template.md` and says `Fixes #<issue>`.
 - Squash merge once CI is green.
