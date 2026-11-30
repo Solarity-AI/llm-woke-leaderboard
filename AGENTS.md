@@ -37,7 +37,7 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 | --- | --- |
 | `index.html`, `app.js` | the board: header, podium, sortable table, 10 model cards, method section |
 | `model.html`, `model.js` | 1 model's page; the slug is the company (`openai`, `mistral-ai`, `tencent`, …); an unknown slug lists every model to pick from |
-| `render.js` | helpers both pages share: `heat()` meter bands, `calcBlock()` (the working), `evidence()`, `partRows()`, `rawNum()`/`withUnit()` (raw benchmark values: never `fmt()`, which rounds 0–100 scores), `emptyParts()`/`partsNote()` (part columns left out), `modelHref()` |
+| `render.js` | helpers both pages share: `heat()` meter bands, `calcBlock()` (the working), `evidence()`, `partRows()`, `rawNum()`/`withUnit()` (raw benchmark values: never `fmt()`, which rounds 0–100 scores), `emptyParts()`/`partsNote()` (part columns left out), `modelHref()`, `rowId()` (the board row a model page's back link lands on) |
 | `site.css`, `fonts.css`, `fonts/` | all styles; self-hosted fonts |
 | `data/models.json` | the source data, written by `npm run ingest` (~2,200 lines: search it, don't read it whole) |
 | `data/reports/<date>/` | the research reports the data came from (up to ~7,900 lines each): add a new dated folder (unzip or copy it in with the shell), never edit an old one; `.claude/settings.json` denies Edit and Write there |
@@ -49,8 +49,9 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 `data.js` is 9 generated lines of ~72 KB (the board is 1 line): query it with the command above instead of reading it.
 
 Tests (`tests/`, `node:test`, no browser): `score` (formula, older versions, lean badge), `ingest`, `guard`,
-`mirror-test` (stubbed fetch), `data` (the built `data.js` and page behaviour: model links, evidence, part columns; it
-runs `render.js` in `node:vm`), `security` (CSP, no inline script), `privacy` (no third-party loads, `Site` workflow
+`mirror-test` (stubbed fetch), `data` (the built `data.js` and page behaviour: model links, evidence, part columns,
+the back link landing on its row after previous/next, arrows drawn not typed; it runs `render.js`, `app.js` and `model.js`
+in `node:vm` on a stand-in DOM), `security` (CSP, no inline script), `privacy` (no third-party loads, `Site` workflow
 file list) and `serve` (the local server's `handle()`, on a free port). `tests/helpers.mjs`: `loadData()` runs `data.js` in `node:vm`; `report()` builds a valid test report.
 
 ## How the Woke Score works (`scripts/score.mjs`)

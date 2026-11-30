@@ -47,12 +47,15 @@ dark "observatory readout" base, with an electric-blue accent instead of gold (t
    is 1520 px wide (1240 px below that). A part column no model has a scored number for (all dashes, a sort that
    changes nothing) is left out, and 1 line under the heading says which part and why; it comes back on its own once
    any model has a number for it (`emptyParts` in `render.js`). The cards and the model page show a bar for each part
-   with a number and name the rest on 1 "No data yet for …" line (`partRows`).
+   with a number and name the rest on 1 "No data yet for …" line (`partRows`). Each row has the id `row-<slug>`
+   (`rowId`): a model page's back link lands on it a third of the way down the screen, marked with a 3 px accent bar
+   and an accent tint that fades in 2.4 s (a still tint when motion is reduced).
 5. Model cards: 1 `<details>` per model. Closed: Woke Score, label, Leans badge, the part scores it has and 1 line naming the parts with no data. Open: every measurement with
    its source link, scale, direction and publisher, incidents (marked anecdotal), self-reported numbers, notes.
 6. Method, then footer with sources.
 7. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
-   link with the previous and next model beside it (on phones, a row of their own, long names cut with "…"), model
+   link (to `./#row-<slug>`, this model's row on the board, also after any previous/next hops; plain `./` when the
+   model is unknown) with the previous and next model beside it (on phones, a row of their own, long names cut with "…"), model
    name, score with label and Leans badge, the part bars (as on the cards), a facts list (rank, lean, type, web visits,
    OpenRouter share, smarts), the full calculation, every measurement by part with its source, scale, direction and
    publisher, self-reported numbers, incidents, then links to the previous and next model again. 1 column under 720 px.
@@ -81,3 +84,6 @@ behaviour only, and the method section says so.
 - Tap targets: sort buttons 32 px tall (44 px under 720 px); back, page and previous/next links 44 px; not-found
   pick rows 44 px or taller.
 - Respect `prefers-reduced-motion` and `prefers-color-scheme`.
+- Arrows are drawn, never typed: the self-hosted fonts have no ← or → glyph, so a typed one falls back to a system
+  font. The back, previous/next and "Open the full page" links draw 1 arrow shape (`--arrow` in `site.css`, a mask in
+  the text colour, 1 em); text uses only characters inside the fonts' `unicode-range` (a test checks).
