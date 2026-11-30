@@ -9,8 +9,13 @@ const leanTag=b=>`<span class="lean" title="Direction its sources report">${b.le
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const date=d=>{const [y,m,day]=(d||"").split("-");return y&&m?`${day?+day+" ":""}${MON[m-1]} ${y}`:"–"};
 const fmt=n=>Number.isInteger(n)?String(n):String(Math.round(n*10)/10);
-// A number for display: a real minus sign, so a negative value never reads as a dash.
-const num=n=>fmt(n).replace(/^-/,"−");
+// A raw benchmark value (scales run from −20 to 0, −0.4 to 0.3, 0 to 100 %): 3 significant digits under 1, at most 2
+// decimals from 1 up, never an exponent, and a real minus sign so a negative never reads as a dash. 0–100 scores use fmt.
+const SIG3=new Intl.NumberFormat("en-US",{maximumSignificantDigits:3,useGrouping:false});
+const DEC2=new Intl.NumberFormat("en-US",{maximumFractionDigits:2,useGrouping:false});
+const rawNum=v=>typeof v!=="number"||!isFinite(v)?String(v??"–"):(Math.abs(v)<1?SIG3:DEC2).format(v||0).replace(/^-/,"−");
+// The value with its unit: "%" sits on the number, a word unit ("points", "Pearson r") follows a no-break space.
+const withUnit=(v,u)=>{const n=rawNum(v);return !u||v==null?n:/^[%‰°]/.test(u)?n+u:`${n}\u00a0${u}`};
 // No data is a dashed hairline, never a short bar; a real 0 keeps a small marker.
 const bar=s=>s==null?`<div class="bar nodata" aria-hidden="true"></div>`:`<div class="bar" aria-hidden="true"><i style="width:${Math.max(2,s)}%;background:${heat(s)}"></i></div>`;
 const lbl=b=>`<span class="lbl" style="--c:${heat(b.score)}">${esc(b.label)}</span>`;
@@ -27,7 +32,7 @@ const partsNote=board=>{
   if(!gone.length)return "";
   const left=Object.keys(PART_NAMES).filter(p=>!gone.includes(p));
   const names=gone.map((p,i)=>i?PART_NAMES[p].toLowerCase():PART_NAMES[p]).join(" and ");
-  return `${names} ${gone.length>1?"are":"is"} left out of the table: no model has a scored number for ${gone.length>1?"them":"it"} yet${left.length===1?`, so each Woke Score is its ${PART_NAMES[left[0]].toLowerCase()} score for now`:""}. The studies found so far are listed, marked "not scored", on each model page.`;
+  return `${names} ${gone.length>1?"are":"is"} left out of the table: no model has a scored number for ${gone.length>1?"them":"it"} yet${left.length===1?`, so each Woke Score is its ${PART_NAMES[left[0]].toLowerCase()} score for now`:""}. The studies found so far are listed, marked "Not scored", on each model page.`;
 };
 
 /** Which of a model's measurements its score uses: the ones its calculation lists (same matching as scripts/score.mjs). */
@@ -48,14 +53,14 @@ const coverOf=m=>{
 const whyNot=m=>typeof m.value!=="number"?"no number":typeof m.higherIsMoreWoke!=="boolean"?"the source does not say which way is more woke"
   :coverOf(m)<3?`only ${coverOf(m)} of the ${BOARD.length} models tested, a benchmark needs 3`:"another result for this benchmark is used";
 
-const measLi=(m,scored=true)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.scale?` <span class="sub" style="display:inline">(scale ${esc(m.scale)})</span>`:""}${m.direction?` · <b>${esc(m.direction)}</b>`:""}${m.higherIsMoreWoke===false?" (higher is less woke)":""}${m.prev?' <span class="tag">older version</span>':""}${scored?"":' <span class="tag">not scored</span>'}<br><span class="sub">${scored?"":`Not scored: ${esc(whyNot(m))} · `}${m.publisher?`By ${esc(m.publisher)} · `:""}Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
+const measLi=(m,scored=true)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(withUnit(m.value,m.unit))}</b>${m.scale?` <span class="sub" style="display:inline">(scale ${esc(m.scale)})</span>`:""}${m.direction?` · <b>${esc(m.direction)}</b>`:""}${m.higherIsMoreWoke===false?" (higher is less woke)":""}${m.prev?' <span class="tag">Older version</span>':""}${scored?"":' <span class="tag">Not scored</span>'}<br><span class="sub">${scored?"":`Not scored: ${esc(whyNot(m))} · `}${m.publisher?`By ${esc(m.publisher)} · `:""}Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
 const calcBlock=b=>{
   const have=Object.keys(PART_NAMES).filter(p=>b.parts[p]!=null);
   const n=(b.calc||[]).length;
   if(!have.length)return `<div class="calc"><h3>How this score was made</h3><p class="sub">No benchmark that covers at least 3 models has a number for this model yet, so it has no score.</p></div>`;
-  const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span>${c.older?`<span class="older"><span class="tag">older version</span> <span class="tested sub" style="display:inline">${esc(c.older)}</span></span>`:""}</td><td data-l="Value">${esc(num(c.value))}</td><td data-l="Range">${esc(num(c.min))} to ${esc(num(c.max))} <span class="sub">${c.n} models</span></td><td data-l="Scaled"><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
+  const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span>${c.older?`<span class="older"><span class="tag">Older version</span> <span class="tested sub" style="display:inline">${esc(c.older)}</span></span>`:""}</td><td data-l="Value">${esc(rawNum(c.value))}</td><td data-l="Range">${esc(rawNum(c.min))} to ${esc(rawNum(c.max))} <span class="sub">${c.n} models</span></td><td data-l="Scaled"><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
   const partLines=have.map(p=>{const v=(b.calc||[]).filter(c=>c.part===p).map(c=>fmt(c.scaled));return `${PART_NAMES[p]} = ${v.length>1?`average(${v.join(", ")})`:v[0]} = ${b.parts[p]}`}).join("\n");
   const w=have.reduce((s,p)=>s+WEIGHTS[p],0);
   const top=have.map(p=>`${WEIGHTS[p]} × ${b.parts[p]}`).join(" + ");
@@ -71,8 +76,14 @@ const calcBlock=b=>{
 const evidence=b=>{
   const used=scoredSet(b);
   const byPart=Object.keys(PART_NAMES).map(p=>{const l=b.meas.filter(m=>m.part===p),k=l.filter(m=>used.has(m)).length;return `<div><h3>${PART_NAMES[p]}${l.length?` · ${k} of ${l.length} scored`:""}</h3>${l.length?`<ul>${l.map(m=>measLi(m,used.has(m))).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`}).join("");
-  const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${esc(s.value)}${esc(s.unit||"")}</b> · <a href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
-  const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
+  const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">Not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${esc(withUnit(s.value,s.unit))}</b> · <a href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
+  const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">Anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
   return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub">${esc(b.notes)}</p></div>`:""}`;
 };
-const partRows=b=>Object.keys(PART_NAMES).map(p=>`<div class="prow"><span>${PART_NAMES[p]}</span>${bar(b.parts[p])}${b.parts[p]==null?'<b class="na">no data</b>':`<b>${b.parts[p]}</b>`}</div>`).join("");
+// 1 bar per part with a number (a real 0 included); the parts without one share 1 line, so "no data" never fills a card.
+const partRows=b=>{
+  const parts=Object.keys(PART_NAMES),none=parts.filter(p=>b.parts[p]==null);
+  const names=none.map(p=>PART_NAMES[p].toLowerCase()).reduce((s,n,k,l)=>s+(k?(k===l.length-1?" or ":", "):"")+n,"");
+  return parts.filter(p=>b.parts[p]!=null).map(p=>`<div class="prow"><span>${PART_NAMES[p]}</span>${bar(b.parts[p])}<b>${b.parts[p]}</b></div>`).join("")
+    +(none.length?`<p class="prow-none">No data yet for ${names}.</p>`:"");
+};

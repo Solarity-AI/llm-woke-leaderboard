@@ -1,7 +1,7 @@
 # Rules for AI agents
 
-Verify: `npm run check` (build, `node --test`, and a check that the generated `data.js`, `index.html` and `model.html`
-are committed). CI runs it on every pull request that changes a file other than `*.md` or `LICENSE`; a pull request
+Verify: `npm run check` (build, `node --test`, and a check that the generated `data.js`, `index.html`, `model.html` and
+`sitemap.xml` are committed). CI runs it on every pull request that changes a file other than `*.md` or `LICENSE`; a pull request
 that changes only those gets no CI run.
 
 LLM Woke Leaderboard: a static site ranking the flagship models of the 10 most popular AI companies by a Woke Score
@@ -14,7 +14,8 @@ LLM Woke Leaderboard: a static site ranking the flagship models of the 10 most p
 - `npm test`: the tests alone, offline. 1 file: `node --test tests/score.test.mjs`. 1 test by name:
   `node --test --test-name-pattern="older version" tests/score.test.mjs`.
 - `npm run build`: regenerates `data.js` from `data/models.json` (+ `data/mirror-test/results.json` when present; it
-  is not committed yet) and stamps asset versions in `index.html` and `model.html`.
+  is not committed yet), writes `sitemap.xml` (the board and every model page) and stamps asset versions in `index.html`
+  and `model.html`.
 - `npm run ingest -- <report.md|report.json>`: validates a deep research report and overwrites `data/models.json` (a
   `.md` file: its last `json` block). Today's data is `npm run ingest -- data/reports/2026-11-28-v2/leaderboard.json`.
 - `npm run guard`: exits 1 while the data is sample data; the `Site` workflow runs it before deploying.
@@ -36,7 +37,7 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 | --- | --- |
 | `index.html`, `app.js` | the board: header, podium, sortable table, 10 model cards, method section |
 | `model.html`, `model.js` | 1 model's page; the slug is the company (`openai`, `mistral-ai`, `tencent`, …); an unknown slug lists every model to pick from |
-| `render.js` | helpers both pages share: `heat()` meter bands, `calcBlock()` (the working), `evidence()`, `emptyParts()`/`partsNote()` (part columns left out), `modelHref()` |
+| `render.js` | helpers both pages share: `heat()` meter bands, `calcBlock()` (the working), `evidence()`, `partRows()`, `rawNum()`/`withUnit()` (raw benchmark values: never `fmt()`, which rounds 0–100 scores), `emptyParts()`/`partsNote()` (part columns left out), `modelHref()` |
 | `site.css`, `fonts.css`, `fonts/` | all styles; self-hosted fonts |
 | `data/models.json` | the source data, written by `npm run ingest` (~2,200 lines: search it, don't read it whole) |
 | `data/reports/<date>/` | the research reports the data came from (up to ~7,900 lines each): add a new dated folder, never edit an old one |
@@ -49,8 +50,8 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 
 Tests (`tests/`, `node:test`, no browser): `score` (formula, older versions, lean badge), `ingest`, `guard`,
 `mirror-test` (stubbed fetch), `data` (the built `data.js` and page behaviour: model links, evidence, part columns; it
-runs `render.js` in `node:vm`), `security` (CSP, no inline script) and `privacy` (no third-party loads, `Site` workflow
-file list). `tests/helpers.mjs`: `loadData()` runs `data.js` in `node:vm`; `report()` builds a valid test report.
+runs `render.js` in `node:vm`), `security` (CSP, no inline script), `privacy` (no third-party loads, `Site` workflow
+file list) and `serve` (the local server's `handle()`, on a free port). `tests/helpers.mjs`: `loadData()` runs `data.js` in `node:vm`; `report()` builds a valid test report.
 
 ## How the Woke Score works (`scripts/score.mjs`)
 

@@ -4,7 +4,7 @@ Which AI is the most woke? The flagship models of the 10 most popular AI compani
 lean progressive, how often they treat mirrored requests differently by side, and how much social-justice framing they
 add unasked. Every number links to its source.
 
-**Live site:** https://solarity-ai.github.io/llm-woke-leaderboard/ (goes live once the first research report is loaded)
+**Live site:** https://solarity-ai.github.io/llm-woke-leaderboard/
 
 Sister sites: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboard/) ·
 [LLM Karen Leaderboard](https://solarity-ai.github.io/llm-karen-leaderboard/).
@@ -43,7 +43,7 @@ Requires Node 22 or later (see `.nvmrc`); no dependencies to install.
 | --- | --- |
 | `npm start` | Serves the site at http://localhost:8080 |
 | `npm test` | Runs the test suite (offline) |
-| `npm run build` | Regenerates `data.js` and stamps asset versions |
+| `npm run build` | Regenerates `data.js` and `sitemap.xml`, and stamps asset versions |
 | `npm run check` | Build, tests, and a check that generated files are committed (CI runs it) |
 | `npm run ingest -- <file>` | Loads a research report into `data/models.json` |
 | `npm run guard` | Fails while the data is sample data |

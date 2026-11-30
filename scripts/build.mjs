@@ -50,6 +50,15 @@ const BOARD=${q(board)};
 `;
 writeFileSync(new URL("data.js", root), js);
 
+// The sitemap lists the board and every model page, so search engines find all of them (slugs are URL- and XML-safe).
+const site = "https://solarity-ai.github.io/llm-woke-leaderboard/";
+const urls = [site, ...board.map(b => `${site}model.html?m=${b.slug}`).sort()];
+writeFileSync(new URL("sitemap.xml", root), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${u}</loc></url>`).join("\n")}
+</urlset>
+`);
+
 // Cache-busting: a visitor must never get a new page with an old script.
 const v = p => createHash("sha256").update(read(p).replaceAll("\r\n", "\n")).digest("hex").slice(0, 8);
 for (const page of ["index.html", "model.html"]) {

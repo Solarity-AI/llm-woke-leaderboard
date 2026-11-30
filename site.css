@@ -40,8 +40,9 @@ section{display:grid;gap:24px;min-width:0}
 .scale-bar b{position:absolute;top:-5px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--fg);box-shadow:0 0 0 2px var(--bg)}
 
 .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.lean{font:500 var(--t-xs)/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:var(--r-chip);padding:1px 8px;border:1px dashed currentColor;white-space:nowrap;color:var(--muted)}
-.lbl{font:500 var(--t-xs)/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:1px 10px;border:1px solid currentColor;white-space:nowrap;justify-self:start;color:var(--c,var(--muted))}
+/* Chips are sentence case ("Leans left", "Not scored"), never forced capitals, also inside an uppercase heading. */
+.lean{font:500 var(--t-xs)/1.5 var(--mono);text-transform:none;border-radius:var(--r-chip);padding:1px 8px;border:1px dashed currentColor;white-space:nowrap;color:var(--muted)}
+.lbl{font:500 var(--t-xs)/1.5 var(--mono);text-transform:none;border-radius:999px;padding:1px 10px;border:1px solid currentColor;white-space:nowrap;justify-self:start;color:var(--c,var(--muted))}
 /* Light theme: the meter's amber and teal are too light for 12 px text (3.3:1 and 3.9:1), so chip text takes a deeper tint of the same hue. */
 @media (prefers-color-scheme:light){.lbl{color:color-mix(in srgb,var(--c,var(--muted)) 70%,#000)}}
 
@@ -96,7 +97,8 @@ details.card[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)
 .parts{display:grid;gap:8px}
 .prow{display:grid;grid-template-columns:9.5rem minmax(0,1fr) 4.5rem;gap:16px;align-items:center;font:var(--t-sm)/1.5 var(--mono);color:var(--muted)}
 .prow b{color:var(--fg);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
-.prow b.na{color:var(--muted);font-weight:400}
+/* The parts with no data share this 1 line instead of a row each. */
+.prow-none{margin:0;font:var(--t-sm)/1.5 var(--mono);color:var(--muted)}
 .more{font-size:var(--t-sm);color:var(--accent)}
 details[open] .more{display:none}
 .detail{padding:0 20px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;font-size:var(--t-sm)}
@@ -105,7 +107,7 @@ details[open] .more{display:none}
 .detail li,.detail p{max-width:62ch}
 .detail li b{color:var(--fg);font-weight:600}
 .detail>*{min-width:0}
-.tag{font:500 var(--t-xs)/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed currentColor;border-radius:var(--r-chip);padding:0 6px;white-space:nowrap}
+.tag{font:500 var(--t-xs)/1.5 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);border:1px dashed currentColor;border-radius:var(--r-chip);padding:0 6px;white-space:nowrap}
 /* "Older version": a short badge, then the exact model that was tested, in its own case so the id reads as written. */
 .older{display:block;margin-top:4px}
 .older .tested{overflow-wrap:anywhere}
@@ -131,7 +133,7 @@ details[open] .more{display:none}
 @container (max-width:600px){
   .calc table,.calc tbody{display:block}
   .calc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-  .calc tr{display:grid;grid-template-columns:4rem minmax(0,1fr) 4rem;gap:8px 16px;padding:12px 0}
+  .calc tr{display:grid;grid-template-columns:5rem minmax(0,1fr) 4rem;gap:8px 16px;padding:12px 0} /* 5rem: "−0.00462" */
   .calc td{padding:0;text-align:left}
   .calc td:first-child{grid-column:1/-1}
   .calc td:last-child{text-align:right}
