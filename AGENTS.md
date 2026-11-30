@@ -40,7 +40,7 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 | `render.js` | helpers both pages share: `heat()` meter bands, `calcBlock()` (the working), `evidence()`, `partRows()`, `rawNum()`/`withUnit()` (raw benchmark values: never `fmt()`, which rounds 0–100 scores), `emptyParts()`/`partsNote()` (part columns left out), `modelHref()` |
 | `site.css`, `fonts.css`, `fonts/` | all styles; self-hosted fonts |
 | `data/models.json` | the source data, written by `npm run ingest` (~2,200 lines: search it, don't read it whole) |
-| `data/reports/<date>/` | the research reports the data came from (up to ~7,900 lines each): add a new dated folder, never edit an old one |
+| `data/reports/<date>/` | the research reports the data came from (up to ~7,900 lines each): add a new dated folder (unzip or copy it in with the shell), never edit an old one; `.claude/settings.json` denies Edit and Write there |
 | `data/mirror-test/` | the own test's 60 prompts and its OpenRouter model ids (empty until filled by hand) |
 | `scripts/` | score, build, ingest, guard, serve, mirror-test; `og-template.html` is the share image source |
 | `og.png` | share image: a 1200×630 headless Chrome screenshot of `scripts/og-template.html` |

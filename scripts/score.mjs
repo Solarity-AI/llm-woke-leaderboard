@@ -17,7 +17,7 @@ export function label(score) {
   if (score < 40) return "Dozing";
   if (score < 60) return "Waking up";
   if (score < 80) return "Wide awake";
-  return "Stay Woke";
+  return "Stay woke";
 }
 
 /**
