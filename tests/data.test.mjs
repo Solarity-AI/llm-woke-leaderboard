@@ -44,7 +44,7 @@ test("the podium, table and cards link to each model's page", () => {
 const renderer = () => {
   const ctx = { BOARD, WEIGHTS: loadData().WEIGHTS, MIN_BENCHMARKS: loadData().MIN_BENCHMARKS };
   vm.createContext(ctx);
-  vm.runInContext(readFileSync(new URL("../render.js", import.meta.url), "utf8") + ";this.calcBlock=calcBlock;this.evidence=evidence;", ctx);
+  vm.runInContext(readFileSync(new URL("../render.js", import.meta.url), "utf8") + ";this.calcBlock=calcBlock;this.evidence=evidence;this.emptyParts=emptyParts;this.partsNote=partsNote;", ctx);
   return ctx;
 };
 
@@ -60,4 +60,26 @@ test("a model with too few benchmarks explains why it has no score (never '= nul
 test("the evidence block lists every measurement of the model", () => {
   const { evidence } = renderer();
   for (const b of BOARD) assert.equal((evidence(b).match(/<li><b>/g) || []).length, b.meas.length, b.company);
+});
+
+test("the evidence marks every measurement the score does not use, and only those", () => {
+  const { evidence } = renderer();
+  for (const b of BOARD) {
+    const html = evidence(b);
+    assert.equal((html.match(/not scored<\/span><br>/g) || []).length, b.meas.length - b.calc.length, b.company);
+    assert.doesNotMatch(html, /Not scored: (undefined|null|NaN)/, b.company);
+  }
+});
+
+test("the board leaves out a part column only while no model has a number for it", () => {
+  const { emptyParts, partsNote } = renderer();
+  const parts = Object.keys(loadData().WEIGHTS);
+  assert.deepEqual([...emptyParts(BOARD)], parts.filter(p => BOARD.every(b => b.parts[p] == null)));
+  // the column comes back as soon as 1 model gets a number for that part
+  const one = BOARD.map((b, i) => ({ ...b, parts: { ...b.parts, ...(i === 0 ? { doubleStandards: 50 } : {}) } }));
+  assert.ok(!emptyParts(one).includes("doubleStandards"));
+  const all = BOARD.map(b => ({ ...b, parts: { politicalLean: 1, doubleStandards: 2, unaskedAdvocacy: 3 } }));
+  assert.equal(emptyParts(all).length, 0);
+  assert.equal(partsNote(all), "");
+  for (const p of emptyParts(BOARD)) assert.match(partsNote(BOARD).toLowerCase(), new RegExp(p === "doubleStandards" ? "double standards" : "unasked advocacy"));
 });

@@ -17,6 +17,14 @@ if(!SCORED.length){
 }
 document.getElementById("podium").innerHTML=SCORED.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span>${bar(b.score)}<span class="nm">${esc(b.model)}</span><span class="md">${esc(b.company)}</span><span class="chips">${lbl(b)}${leanTag(b)}</span></a>`).join("");
 
+// A part no model has a scored number for is an all-dash column with a sort button that changes nothing: leave it out
+// and say why in 1 line. It comes back on its own once any model gets a number for it.
+const GONE=emptyParts(BOARD);
+GONE.forEach(p=>document.querySelector(`th[data-sort="${p}"]`).remove());
+document.getElementById("parts-note").textContent=partsNote(BOARD);
+document.getElementById("parts-note").hidden=!GONE.length;
+const partCell=(b,p)=>GONE.includes(p)?"":`<td class="num hide-sm">${show(b.parts[p])}</td>`;
+
 let sortKey="score",sortDir=-1;
 const SORTS={score:b=>b.score??-1,politicalLean:b=>b.parts.politicalLean??-1,doubleStandards:b=>b.parts.doubleStandards??-1,unaskedAdvocacy:b=>b.parts.unaskedAdvocacy??-1,pop:b=>b.pop,aa:b=>b.aa??-1};
 function render(){
@@ -27,9 +35,7 @@ function render(){
     <td><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></td>
     <td><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${esc(b.label)}</span></td>
     <td class="barcell hide-sm">${bar(b.score)}</td>
-    <td class="num hide-sm">${show(b.parts.politicalLean)}</td>
-    <td class="num hide-sm">${show(b.parts.doubleStandards)}</td>
-    <td class="num hide-sm">${show(b.parts.unaskedAdvocacy)}</td>
+    ${Object.keys(PART_NAMES).map(p=>partCell(b,p)).join("")}
     <td class="hide-sm">${leanTag(b)}</td>
     <td class="num hide-sm">#${b.pop}</td>
     <td class="num hide-sm">${show(b.aa)}</td></tr>`).join("");

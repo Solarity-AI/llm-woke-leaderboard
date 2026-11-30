@@ -42,16 +42,25 @@ dark "observatory readout" base, with an electric-blue accent instead of gold (t
    under 720 px 1 compact row per model with the score on the left and the bar last.
 4. Board: 1 table of 10, sortable column buttons; no search or paging (10 rows). Numeric columns are right-aligned and
    part headers wrap, so the table fits its box with no sideways scroll at 1536 px and wider. From 1800 px the page
-   is 1520 px wide (1240 px below that).
+   is 1520 px wide (1240 px below that). A part column no model has a scored number for (all dashes, a sort that
+   changes nothing) is left out, and 1 line under the heading says which part and why; it comes back on its own once
+   any model has a number for it (`emptyParts` in `render.js`). The cards and the model page keep all 3 part rows.
 5. Model cards: 1 `<details>` per model. Closed: Woke Score, label, Leans badge, the 3 part scores. Open: every measurement with
    its source link, scale, direction and publisher, incidents (marked anecdotal), self-reported numbers, notes.
 6. Method, then footer with sources.
 7. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
-   link, model name, score with label and Leans badge, the 3 part bars, a facts list (rank, lean, type, web visits,
+   link with the previous and next model beside it (on phones, a row of their own, long names cut with "…"), model
+   name, score with label and Leans badge, the 3 part bars, a facts list (rank, lean, type, web visits,
    OpenRouter share, smarts), the full calculation, every measurement by part with its source, scale, direction and
-   publisher, self-reported numbers, incidents, then links to the previous and next model. 1 column under 720 px.
+   publisher, self-reported numbers, incidents, then links to the previous and next model again. 1 column under 720 px.
+   Each part heading in the evidence counts what the score uses ("Lean · 8 of 9 scored"); a measurement the score
+   does not use carries a "not scored" tag and the reason (no woke direction, under 3 models tested, or another
+   result for that benchmark is used).
    A model with no score shows "No score yet" and how many benchmarks it has against the 2 a score needs.
    From 1800 px the calculation sits beside the evidence (5 : 6 columns) and stays in view while the evidence scrolls.
+   A link is forgiving: `?m=OpenAI`, `?m=open ai` or the model's name opens the same page, and the address is
+   corrected to the slug. An unknown model (or no `?m=`) shows every model to pick from, 1 row each (rank, name,
+   company, score, label), plus "Did you mean …" for up to 3 partial matches.
 8. The calculation table: an "older version" badge then the exact model tested, in its own case; ranges as
    "−6.6 to −2.6" with a real minus sign. In a box under 600 px wide (phones, the cards) each benchmark becomes 1
    stacked row with Value, Range and Scaled labels.
@@ -65,5 +74,6 @@ behaviour only, and the method section says so.
 
 - No third-party loads; Content-Security-Policy without inline script (tests enforce both).
 - Fits a 360 px phone with no sideways page scroll; the table scrolls inside its own box.
-- Tap targets: sort buttons 32 px tall (44 px under 720 px); back, page and previous/next links 44 px.
+- Tap targets: sort buttons 32 px tall (44 px under 720 px); back, page and previous/next links 44 px; not-found
+  pick rows 44 px or taller.
 - Respect `prefers-reduced-motion` and `prefers-color-scheme`.
