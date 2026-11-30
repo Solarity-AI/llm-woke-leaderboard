@@ -15,7 +15,7 @@ if(!SCORED.length){
   document.getElementById("podium").closest("section").hidden=true;
   document.querySelector(".lede").insertAdjacentText("beforeend"," No model has enough published, comparable data for a score yet, so nothing is ranked; each model page lists the evidence found so far.");
 }
-document.getElementById("podium").innerHTML=SCORED.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm">${esc(b.model)}</span><span class="md">${esc(b.company)}</span>${lbl(b)}${leanTag(b)}</a>`).join("");
+document.getElementById("podium").innerHTML=SCORED.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span>${bar(b.score)}<span class="nm">${esc(b.model)}</span><span class="md">${esc(b.company)}</span><span class="chips">${lbl(b)}${leanTag(b)}</span></a>`).join("");
 
 let sortKey="score",sortDir=-1;
 const SORTS={score:b=>b.score??-1,politicalLean:b=>b.parts.politicalLean??-1,doubleStandards:b=>b.parts.doubleStandards??-1,unaskedAdvocacy:b=>b.parts.unaskedAdvocacy??-1,pop:b=>b.pop,aa:b=>b.aa??-1};
@@ -45,5 +45,5 @@ render();
 
 document.getElementById("cards").innerHTML=BOARD.map((b,i)=>`<details class="card"><summary>
     <div class="row"><div><div class="nm">${rankOf.has(b)?rankOf.get(b)+". ":""}${esc(b.model)}</div><div class="org">${esc(b.company)} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
-    <div>${lbl(b)} ${leanTag(b)}</div><div class="parts">${partRows(b)}</div><span class="more">Show the math and sources</span></summary>
+    <div class="chips">${lbl(b)}${leanTag(b)}</div><div class="parts">${partRows(b)}</div><span class="more">Show the math and sources</span></summary>
     <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a>${calcBlock(b)}${evidence(b)}</div></details>`).join("");
