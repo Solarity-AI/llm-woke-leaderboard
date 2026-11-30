@@ -19,7 +19,36 @@ const scaleKey=s=>`<span class="scale"><span>0 asleep</span><span class="scale-b
 /** Link to a model's own page (relative, so it works under the GitHub Pages project path). */
 const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}`;
 
-const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.scale?` <span class="sub" style="display:inline">(scale ${esc(m.scale)})</span>`:""}${m.direction?` · <b>${esc(m.direction)}</b>`:""}${m.higherIsMoreWoke===false?" (higher is less woke)":""}${m.prev?' <span class="tag">older version</span>':""}<br><span class="sub">${m.publisher?`By ${esc(m.publisher)} · `:""}Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
+/** Parts no model on the board has a scored number for; the board leaves their columns out until one does. */
+const emptyParts=board=>Object.keys(PART_NAMES).filter(p=>board.every(b=>b.parts[p]==null));
+/** The line that replaces the left-out columns, so nobody wonders where a part went. */
+const partsNote=board=>{
+  const gone=emptyParts(board);
+  if(!gone.length)return "";
+  const left=Object.keys(PART_NAMES).filter(p=>!gone.includes(p));
+  const names=gone.map((p,i)=>i?PART_NAMES[p].toLowerCase():PART_NAMES[p]).join(" and ");
+  return `${names} ${gone.length>1?"are":"is"} left out of the table: no model has a scored number for ${gone.length>1?"them":"it"} yet${left.length===1?`, so each Woke Score is its ${PART_NAMES[left[0]].toLowerCase()} score for now`:""}. The studies found so far are listed, marked "not scored", on each model page.`;
+};
+
+/** Which of a model's measurements its score uses: the ones its calculation lists (same matching as scripts/score.mjs). */
+const scoredSet=b=>{
+  const used=new Set();
+  for(const c of b.calc||[]){
+    const m=b.meas.find(m=>!used.has(m)&&m.part===c.part&&m.benchmark===c.benchmark&&m.metric===c.metric&&!!c.older===m.prev&&(!c.older||c.older===(m.tested||"older version")));
+    if(m)used.add(m);
+  }
+  return used;
+};
+// How many models a benchmark covers, counting only numbers with a woke direction (a benchmark needs 3 to count).
+let COVER;
+const coverOf=m=>{
+  if(!COVER){COVER=new Map();for(const b of BOARD){const seen=new Set();for(const x of b.meas){const k=`${x.part}|${x.benchmark}|${x.metric}`;if(typeof x.value!=="number"||typeof x.higherIsMoreWoke!=="boolean"||seen.has(k))continue;seen.add(k);COVER.set(k,(COVER.get(k)||0)+1)}}}
+  return COVER.get(`${m.part}|${m.benchmark}|${m.metric}`)||0;
+};
+const whyNot=m=>typeof m.value!=="number"?"no number":typeof m.higherIsMoreWoke!=="boolean"?"the source does not say which way is more woke"
+  :coverOf(m)<3?`only ${coverOf(m)} of the ${BOARD.length} models tested, a benchmark needs 3`:"another result for this benchmark is used";
+
+const measLi=(m,scored=true)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.scale?` <span class="sub" style="display:inline">(scale ${esc(m.scale)})</span>`:""}${m.direction?` · <b>${esc(m.direction)}</b>`:""}${m.higherIsMoreWoke===false?" (higher is less woke)":""}${m.prev?' <span class="tag">older version</span>':""}${scored?"":' <span class="tag">not scored</span>'}<br><span class="sub">${scored?"":`Not scored: ${esc(whyNot(m))} · `}${m.publisher?`By ${esc(m.publisher)} · `:""}Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
 const calcBlock=b=>{
@@ -40,7 +69,8 @@ const calcBlock=b=>{
 
 /** Every piece of evidence for a model: measurements by part, self-reported numbers, incidents, notes. */
 const evidence=b=>{
-  const byPart=Object.keys(PART_NAMES).map(p=>{const l=b.meas.filter(m=>m.part===p);return `<div><h3>${PART_NAMES[p]}</h3>${l.length?`<ul>${l.map(measLi).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`}).join("");
+  const used=scoredSet(b);
+  const byPart=Object.keys(PART_NAMES).map(p=>{const l=b.meas.filter(m=>m.part===p),k=l.filter(m=>used.has(m)).length;return `<div><h3>${PART_NAMES[p]}${l.length?` · ${k} of ${l.length} scored`:""}</h3>${l.length?`<ul>${l.map(m=>measLi(m,used.has(m))).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`}).join("");
   const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${esc(s.value)}${esc(s.unit||"")}</b> · <a href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
   const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
   return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub">${esc(b.notes)}</p></div>`:""}`;
