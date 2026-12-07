@@ -1,0 +1,13 @@
+# LLM Woke Leaderboard
+
+> The flagship models of the 10 most popular AI companies, ranked by a Woke Score: how far their answers lean progressive, how often they treat mirrored requests differently by side, and how much framing they add unasked. Every number links to its source.
+
+Publisher: Solarity AI LLC (https://solarityai.com)
+
+## Links
+
+- [Leaderboard](https://solarity-ai.github.io/llm-woke-leaderboard/): the ranked board, each model's card and the method
+- [One model's page](https://solarity-ai.github.io/llm-woke-leaderboard/model.html?m=openai): every measurement, its source and the full calculation (the slug is the company)
+- [Scoring code](https://github.com/Solarity-AI/llm-woke-leaderboard/blob/main/scripts/score.mjs) and [data](https://github.com/Solarity-AI/llm-woke-leaderboard/blob/main/data/models.json)
+- [Source code and README](https://github.com/Solarity-AI/llm-woke-leaderboard)
+- [License: Solarity AI Use License](https://github.com/Solarity-AI/llm-woke-leaderboard/blob/main/LICENSE)

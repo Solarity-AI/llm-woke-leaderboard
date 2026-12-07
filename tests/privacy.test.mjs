@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,7 +10,8 @@ test("page loads no third-party resources (fonts are self-hosted)", () => {
   // canonical links are not fetched by browsers, so they are not loads
   const loads = [...html.matchAll(/<(?:link|script)[^>]+(?:href|src)="([^"]+)"[^>]*>/g)].filter(m => !/rel="canonical"/.test(m[0])).map(m => m[1]);
   assert.deepEqual(loads.filter(u => /^https?:|^\/\//.test(u)), []);
-  assert.doesNotMatch(css, /https?:\/\//);
+  // comments (the SPDX header) are not loads
+  assert.doesNotMatch(css.replace(/\/\*[\s\S]*?\*\//g, ""), /https?:\/\//);
 });
 
 test("CSP only allows same-origin fonts", () => {

@@ -2,6 +2,10 @@
   "name": "llm-woke-leaderboard",
   "private": true,
   "type": "module",
+  "description": "Ranks the flagship models of the 10 most popular AI companies by a sourced Woke Score.",
+  "author": "Solarity AI LLC (https://solarityai.com)",
+  "homepage": "https://solarity-ai.github.io/llm-woke-leaderboard/",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "start": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",

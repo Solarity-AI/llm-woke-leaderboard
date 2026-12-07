@@ -52,7 +52,7 @@ dark "observatory readout" base, with an electric-blue accent instead of gold (t
    and an accent tint that fades in 2.4 s (a still tint when motion is reduced).
 5. Model cards: 1 `<details>` per model. Closed: Woke Score, label, Leans badge, the part scores it has and 1 line naming the parts with no data. Open: every measurement with
    its source link, scale, direction and publisher, incidents (marked anecdotal), self-reported numbers, notes.
-6. Method, then footer with sources.
+6. Method, then footer with sources, then the maker line ("Made by Solarity AI™ · Always Better.") and the copyright line on its own row.
 7. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
    link (to `./#row-<slug>`, this model's row on the board, also after any previous/next hops; plain `./` when the
    model is unknown) with the previous and next model beside it (on phones, a row of their own, long names cut with "…"), model
