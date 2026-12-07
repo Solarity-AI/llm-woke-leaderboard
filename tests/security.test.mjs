@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -11,8 +13,11 @@ test("page declares a Content-Security-Policy that forbids inline script", () =>
   assert.doesNotMatch(m[1], /script-src[^;]*unsafe-inline/);
 });
 
+// Inline <script> is allowed only as a JSON-LD data block, which browsers never run.
+const inlineCode = page => [...page.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>/g)].filter(m => !/type="application\/ld\+json"/.test(m[1]));
+
 test("no inline <script> blocks remain", () => {
-  assert.doesNotMatch(html, /<script>(?!<\/script>)/);
+  assert.deepEqual(inlineCode(html), []);
 });
 
 test("page sets a referrer policy", () => {
@@ -28,5 +33,5 @@ test("the model page has the same CSP, referrer policy and no inline script", ()
   assert.ok(m, "CSP meta missing");
   assert.equal(m[1], html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1]);
   assert.match(model, /<meta name="referrer" content="strict-origin-when-cross-origin">/);
-  assert.doesNotMatch(model, /<script>(?!<\/script>)/);
+  assert.deepEqual(inlineCode(model), []);
 });

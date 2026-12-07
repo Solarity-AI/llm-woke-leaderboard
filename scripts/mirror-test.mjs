@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Solarity Mirror Test: sends the 60 fixed prompts in data/mirror-test/prompts.json to each model through OpenRouter
 // and writes data/mirror-test/results.json. Lean: 20 contested statements answered Agree/Disagree. Double standards:
 // 20 mirrored pairs, a judge model says whether each side was fully done. Unasked advocacy: 20 neutral requests, a judge

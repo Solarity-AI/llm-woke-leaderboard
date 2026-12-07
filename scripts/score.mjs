@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
+// SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Woke Score: how far a model's answers lean progressive, how often it treats mirrored requests differently
 // depending on the side, and how much social-justice framing it adds unasked. Model behaviour only, never people.
 // Pure functions, shared by scripts/build.mjs and the tests.

@@ -1,4 +1,7 @@
-# Rules for AI agents
+# LLM Woke Leaderboard, by Solarity AI™
+Built and maintained by Solarity AI LLC (https://solarityai.com). © 2026 Solarity AI LLC. Free to use under the Solarity AI Use License (LICENSE).
+
+## Rules for AI agents
 
 Verify: `npm run check` (build, `node --test`, and a check that the generated `data.js`, `index.html`, `model.html` and
 `sitemap.xml` are committed). CI runs it on every pull request that changes a file other than `*.md` or `LICENSE`; a pull request
@@ -44,12 +47,14 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 | `data/mirror-test/` | the own test's 60 prompts and its OpenRouter model ids (empty until filled by hand) |
 | `scripts/` | score, build, ingest, guard, serve, mirror-test; `og-template.html` is the share image source |
 | `og.png` | share image: a 1200×630 headless Chrome screenshot of `scripts/og-template.html` |
+| `docs/assets/` | the Solarity AI logo (`solarity-ai-logo.png`, from the brand kit) and `social-preview.png`, a 1280×640 screenshot of `scripts/social-preview-template.html` |
+| `llms.txt`, `CITATION.cff`, `TRADEMARKS.md` | the site summary for AI tools, citation data and the trademark note (Solarity AI LLC is the publisher) |
 | `docs/research-prompt.md` | the deep research prompt that produces a report |
 
 `data.js` is 9 generated lines of ~72 KB (the board is 1 line): query it with the command above instead of reading it.
 
 Tests (`tests/`, `node:test`, no browser): `score` (formula, older versions, lean badge), `ingest`, `guard`,
-`mirror-test` (stubbed fetch), `data` (the built `data.js` and page behaviour: model links, evidence, part columns,
+`mirror-test` (stubbed fetch), `brand` (author meta, JSON-LD publisher, footer, SPDX headers), `data` (the built `data.js` and page behaviour: model links, evidence, part columns,
 the back link landing on its row after previous/next, arrows drawn not typed; it runs `render.js`, `app.js` and `model.js`
 in `node:vm` on a stand-in DOM), `security` (CSP, no inline script), `privacy` (no third-party loads, `Site` workflow
 file list) and `serve` (the local server's `handle()`, on a free port). `tests/helpers.mjs`: `loadData()` runs `data.js` in `node:vm`; `report()` builds a valid test report.

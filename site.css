@@ -1,3 +1,5 @@
+/* SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com> */
+/* SPDX-License-Identifier: LicenseRef-Solarity-AI-Use */
 /* Layout per DESIGN.md: serif headline, top-3 podium, 1 sortable board, collapsible model cards, method footer */
 :root{
   --bg:#0b0d14;--bg2:#11141e;--surface:rgba(255,255,255,.035);--fg:#ecebe6;--muted:#9a9cab;--line:rgba(255,255,255,.08);
@@ -149,6 +151,8 @@ details[open] .more{display:none}
   .calc td[data-l]::before{content:attr(data-l);display:block;font:500 var(--t-xs)/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 }
 footer{font:var(--t-sm)/1.6 var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px}
+footer .maker{flex-basis:100%;display:flex;flex-direction:column;gap:6px;margin-top:16px;padding-top:20px;border-top:1px solid var(--line)}
+footer .maker span:first-child{color:var(--fg)}
 @media (max-width:720px){.podium{grid-template-columns:1fr;gap:8px}
   .pod{grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:4px;padding:16px;align-items:center}
   .pod .rk{grid-column:1/-1}.pod .score{grid-row:2/span 4;font-size:2.5rem}.pod>:not(.rk,.score){grid-column:2}
