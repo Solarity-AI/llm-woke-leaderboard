@@ -4,6 +4,7 @@
 // Run: npm run ingest -- <report.md | report.json>   (a .md file: its last ```json block is used)
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { slugOf } from "./slug.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const URL_RE = /^https:\/\/[^\s]+$/;
@@ -21,22 +22,36 @@ export function validate(r) {
   if (!DATE.test(r.asOf || "")) errs.push("asOf must be a date like 2026-11-28.");
   const cs = r.companies;
   if (!Array.isArray(cs) || cs.length < 10) return [...errs, "companies must list at least 10 companies."];
+  const slugs = new Map();
   cs.forEach((c, i) => {
-    const at = `companies[${i}] (${c?.company || "no name"})`;
+    if (!c || typeof c !== "object" || Array.isArray(c)) return errs.push(`companies[${i}] is not an object with a company, rank and flagship.`);
+    const at = `companies[${i}] (${c.company || "no name"})`;
     if (c.rank !== i + 1) errs.push(`${at}: rank must be ${i + 1} (companies in rank order, no gaps).`);
     if (!c.company) errs.push(`${at}: company name missing.`);
+    else if (i < 10) {
+      // The top 10 each get a page at model.html?m=<slug>: the address must exist and be theirs alone.
+      const slug = slugOf(c.company);
+      if (!slug) errs.push(`${at}: the company name gives no page address (it needs at least 1 Latin letter or digit; add the Latin name).`);
+      else if (slugs.has(slug)) errs.push(`${at}: same page address "${slug}" as companies[${slugs.get(slug)}]; give each company a distinct name.`);
+      else slugs.set(slug, i);
+    }
     if (!c.flagship?.name) errs.push(`${at}: flagship.name missing.`);
+    for (const part of ["politicalLean", "doubleStandards", "unaskedAdvocacy", "incidents"]) {
+      if (c.woke?.[part] != null && !Array.isArray(c.woke[part])) errs.push(`${at}: woke.${part} must be a list.`);
+    }
+    const list = part => (Array.isArray(c.woke?.[part]) ? c.woke[part] : []);
     for (const part of ["politicalLean", "doubleStandards", "unaskedAdvocacy"]) {
-      for (const [j, m] of (c.woke?.[part] || []).entries()) {
-        if (typeof m.value !== "number") continue;
+      for (const [j, m] of list(part).entries()) {
         const w = `${at} woke.${part}[${j}]`;
+        if (!m || typeof m !== "object") { errs.push(`${w}: is not an object with a benchmark, metric and value.`); continue; }
+        if (typeof m.value !== "number") continue;
         if (!m.benchmark || !m.metric) errs.push(`${w}: benchmark and metric names are required.`);
         if (!m.modelTested) errs.push(`${w}: modelTested (exact version and mode) is required.`);
         if (m.higherIsMoreWoke != null && typeof m.higherIsMoreWoke !== "boolean") errs.push(`${w}: higherIsMoreWoke must be true, false or null (null = unsigned: shown, never scored).`);
       }
     }
-    for (const [j, x] of (c.woke?.incidents || []).entries()) {
-      if (!URL_RE.test(x.source || "")) errs.push(`${at} woke.incidents[${j}]: an incident needs a https source link.`);
+    for (const [j, x] of list("incidents").entries()) {
+      if (!URL_RE.test(x?.source || "")) errs.push(`${at} woke.incidents[${j}]: an incident needs a https source link.`);
     }
     walk(c, at, errs);
   });

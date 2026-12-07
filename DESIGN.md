@@ -39,10 +39,11 @@ dark "observatory readout" base, with an electric-blue accent instead of gold (t
 ## Layout
 
 1. Header: eyebrow with the data date, serif `h1` with the accent word in italics, 1-sentence lede, meta line.
-2. Sample banner, only while `SAMPLE` is true.
+2. Sample banner, only while `SAMPLE` is true. It and items 3 to 6 before the footer sit in the page's 1 `<main>`.
 3. Podium: "Top 3 most woke", 3 cards, each with its score, a meter bar and a chips row (label and Leans badge);
    under 720 px 1 compact row per model with the score on the left and the bar last.
-4. Board: 1 table of 10, sortable column buttons; no search or paging (10 rows). Numeric columns are right-aligned and
+4. Board: 1 table of 10, sortable column buttons; no search or paging (10 rows). Rows with no number in the sorted
+   column stay last in both directions, ordered by Woke Score. Numeric columns are right-aligned and
    part headers wrap, so the table fits its box with no sideways scroll at 1536 px and wider. From 1800 px the page
    is 1520 px wide (1240 px below that). A part column no model has a scored number for (all dashes, a sort that
    changes nothing) is left out, and 1 line under the heading says which part and why; it comes back on its own once
@@ -57,7 +58,7 @@ dark "observatory readout" base, with an electric-blue accent instead of gold (t
    link (to `./#row-<slug>`, this model's row on the board, also after any previous/next hops; plain `./` when the
    model is unknown) with the previous and next model beside it (on phones, a row of their own, long names cut with "…"), model
    name, score with label and Leans badge, the part bars (as on the cards), a facts list (rank, lean, type, web visits,
-   OpenRouter share, smarts), the full calculation, every measurement by part with its source, scale, direction and
+   OpenRouter share, smarts), the full calculation (an `h2`, like the evidence parts, so headings drop 1 level at a time), every measurement by part with its source, scale, direction and
    publisher, self-reported numbers, incidents, then links to the previous and next model again. 1 column under 720 px.
    Each part heading in the evidence counts what the score uses ("Lean · 8 of 9 scored"); a measurement the score
    does not use carries a "Not scored" tag and the reason (no woke direction, under 3 models tested, or another

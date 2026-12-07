@@ -191,6 +191,58 @@ function modelPage(address) {
   return { back: back.href, links, slug: url.searchParams.get("m") };
 }
 
+/** The board's row order (slugs) after `clicks` clicks on the sort button of column `key`. */
+function sortedBoard(key, clicks) {
+  const els = {};
+  const el = id => (els[id] ||= { id, textContent: "", innerHTML: "", hidden: false, closest: () => ({}), insertAdjacentText() {} });
+  const btns = ["score", "politicalLean", "doubleStandards", "unaskedAdvocacy", "pop", "aa"]
+    .map(k => ({ parentElement: { dataset: { sort: k } }, textContent: k, addEventListener(_, f) { this.click = f } }));
+  run("app.js", { getElementById: el, querySelector: () => ({ remove() {}, insertAdjacentText() {} }),
+    querySelectorAll: s => (s === "th[data-sort] button" ? btns : []) });
+  for (let i = 0; i < clicks; i++) btns.find(b => b.parentElement.dataset.sort === key).click();
+  return [...els.rows.innerHTML.matchAll(/<tr id="row-([^"]+)"/g)].map(m => m[1]);
+}
+
+test("TC-40: a sorted column keeps models with no number last, highest and lowest first (regression: '–' rows topped the lowest-first sort)", () => {
+  const value = { score: b => b.score, politicalLean: b => b.parts.politicalLean, doubleStandards: b => b.parts.doubleStandards,
+    unaskedAdvocacy: b => b.parts.unaskedAdvocacy, pop: b => b.pop, aa: b => b.aa };
+  const bySlug = new Map(BOARD.map(b => [b.slug, b]));
+  for (const [key, f] of Object.entries(value)) for (const clicks of [1, 2]) {
+    const vals = sortedBoard(key, clicks).map(s => f(bySlug.get(s)));
+    assert.equal(vals.length, 10, `${key}: all 10 rows`);
+    const firstNone = vals.findIndex(v => v == null);
+    if (firstNone >= 0) assert.ok(vals.slice(firstNone).every(v => v == null), `${key} after ${clicks} click(s): no-number rows last, got ${vals.join(", ")}`);
+    const nums = vals.filter(v => v != null);
+    const up = [...nums].sort((a, b) => a - b), down = [...up].reverse();
+    assert.ok([up, down].some(o => o.every((v, i) => v === nums[i])), `${key} after ${clicks} click(s): numbers in order, got ${nums.join(", ")}`);
+  }
+  assert.ok(BOARD.some(b => b.score == null) && BOARD.some(b => b.aa == null), "the data has models with no number to test against");
+});
+
+/** The heading levels of a model page, in document order: the page's own h1, then what model.js renders into <main>. */
+function modelHeadings(slug) {
+  const els = {};
+  const el = id => (els[id] ||= { id, textContent: "", innerHTML: "", insertAdjacentHTML(_, html) { this.innerHTML += html } });
+  run("model.js", { getElementById: el, querySelector: () => ({ href: "./" }), title: "" },
+    { location: { search: `?m=${slug}`, href: `${SITE}model.html?m=${slug}` }, history: { replaceState() {} }, URLSearchParams });
+  return [1, ...[...el("model").innerHTML.matchAll(/<h([1-6])\b/g)].map(m => +m[1])];
+}
+
+test("TC-42: every model page's headings go down 1 level at a time (regression: h1 then h3 on the calculation)", () => {
+  for (const slug of [...BOARD.map(b => b.slug), "nope"]) {
+    const levels = modelHeadings(slug);
+    levels.forEach((l, i) => i && assert.ok(l <= levels[i - 1] + 1, `?m=${slug}: h${levels[i - 1]} then h${l} (${levels.join(" ")})`));
+  }
+});
+
+test("TC-39: the board page has 1 main landmark holding the board, between the header and the footer", () => {
+  const html = src("index.html");
+  assert.equal(html.match(/<main\b/g)?.length, 1, "exactly 1 <main>");
+  const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
+  for (const id of ["h-top", "h-board", "h-models", "h-method"]) assert.match(main, new RegExp(`aria-labelledby="${id}"`), `section ${id} inside <main>`);
+  assert.ok(html.indexOf("</header>") < html.indexOf("<main") && html.indexOf("</main>") < html.indexOf("<footer"), "header, main, footer in order");
+});
+
 test("back from a model page lands on its own row in the board, also after previous and next (2 hops)", () => {
   const ids = [...boardRows().matchAll(/<tr id="([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual([...ids].sort(), BOARD.map(b => `row-${b.slug}`).sort(), "every model, scored or not, has 1 row with its id");

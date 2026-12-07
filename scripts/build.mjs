@@ -5,6 +5,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { scoreAll, WEIGHTS, MIN_BENCHMARKS } from "./score.mjs";
+import { slugOf } from "./slug.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = p => readFileSync(new URL(p, root), "utf8");
@@ -12,8 +13,6 @@ const db = JSON.parse(read("data/models.json"));
 const ownFile = new URL("data/mirror-test/results.json", root);
 const own = existsSync(ownFile) ? JSON.parse(readFileSync(ownFile, "utf8")) : null;
 
-/** URL id of a model page: the company, since it stays put when the flagship changes. */
-const slugOf = s => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const scores = scoreAll(db.companies, own);
 const val = o => (o && typeof o.value === "number" ? o.value : null);
 const board = db.companies.map((c, i) => {
@@ -36,7 +35,9 @@ const board = db.companies.map((c, i) => {
     meas, self: (k.selfReported || []).filter(x => typeof x.value === "number"), incidents: k.incidents || [], notes: c.notes || "",
   };
 });
-if (new Set(board.map(b => b.slug)).size !== board.length) throw new Error("two companies share a page slug");
+// URL id of a model page: the company, since it stays put when the flagship changes. Ingest refuses clashes and empty
+// slugs first; this stays as the last guard for a hand-edited data/models.json.
+if (board.some(b => !b.slug) || new Set(board.map(b => b.slug)).size !== board.length) throw new Error("two companies share a page slug, or one has none: run npm run ingest to see which");
 board.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.pop - b.pop);
 
 const q = JSON.stringify;

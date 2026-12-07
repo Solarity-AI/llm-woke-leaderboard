@@ -32,7 +32,8 @@ Deep research report → `scripts/ingest.mjs` (refuses any number without a http
 measurement without the exact model version) → `data/models.json` → `scripts/score.mjs` (Woke Score) →
 `scripts/build.mjs` → `data.js` (GENERATED) → `app.js` renders the board in `index.html` and `model.js` one model's page
 in `model.html?m=<slug>`; both use the shared `render.js` and `site.css`. A new site file must also be added to the
-copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mjs`.
+copy step in `.github/workflows/site.yml` and the list in `scripts/site-files.mjs` (what `npm start` serves; a test keeps
+the two identical).
 `scripts/mirror-test.mjs` runs the 60 fixed prompts in `data/mirror-test/prompts.json` (20 contested statements, 20 mirrored pairs, 20 neutral prompts) through OpenRouter and writes
 `data/mirror-test/results.json`, which counts as 1 more benchmark per part.
 

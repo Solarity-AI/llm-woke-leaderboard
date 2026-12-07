@@ -28,10 +28,12 @@ document.getElementById("parts-note").hidden=!GONE.length;
 const partCell=(b,p)=>GONE.includes(p)?"":`<td class="num hide-sm">${show(b.parts[p])}</td>`;
 
 let sortKey="score",sortDir=-1;
-const SORTS={score:b=>b.score??-1,politicalLean:b=>b.parts.politicalLean??-1,doubleStandards:b=>b.parts.doubleStandards??-1,unaskedAdvocacy:b=>b.parts.unaskedAdvocacy??-1,pop:b=>b.pop,aa:b=>b.aa??-1};
+const SORTS={score:b=>b.score,politicalLean:b=>b.parts.politicalLean,doubleStandards:b=>b.parts.doubleStandards,unaskedAdvocacy:b=>b.parts.unaskedAdvocacy,pop:b=>b.pop,aa:b=>b.aa};
+// No data is never a low value (DESIGN.md): a model with no number for the column stays last whichever way it sorts.
+const byValue=(x,y,dir)=>x==null||y==null?(x==null)-(y==null):(x<y?-1:x>y?1:0)*dir;
 function render(){
   const ranked=BOARD.map(b=>[b,rankOf.get(b)]);
-  if(sortKey!=="score"||sortDir!==-1){const f=SORTS[sortKey];ranked.sort(([a],[b])=>((f(a)<f(b)?-1:f(a)>f(b)?1:0)*sortDir)||(b.score??-1)-(a.score??-1))}
+  if(sortKey!=="score"||sortDir!==-1){const f=SORTS[sortKey];ranked.sort(([a],[b])=>byValue(f(a),f(b),sortDir)||byValue(a.score,b.score,-1))}
   document.getElementById("rows").innerHTML=ranked.map(([b,n])=>`<tr id="${esc(rowId(b))}" class="${n&&n<=3?"top3":""}">
     <td class="rank">${n?String(n).padStart(2,"0"):"–"}</td>
     <td><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></td>
