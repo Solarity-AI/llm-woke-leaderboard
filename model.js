@@ -53,7 +53,7 @@ main.innerHTML=`<section class="mtop">
     <div class="parts">${partRows(b)}</div>
     <dl class="facts">${facts}</dl>
   </section>
-  <section class="detail mdetail mcalc">${calcBlock(b)}</section>
+  <section class="detail mdetail mcalc">${calcBlock(b,2)}</section>
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>
   ${nav("Other models")}`;
 })();

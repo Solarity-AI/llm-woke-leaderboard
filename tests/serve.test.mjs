@@ -23,3 +23,15 @@ test("the local server answers a malformed address with 400 and keeps serving (r
     server.close();
   }
 });
+
+test("the local preview serves only the files the live site deploys", async () => {
+  const server = createServer(handle).listen(0, "127.0.0.1");
+  await new Promise(r => server.once("listening", r));
+  const { port } = server.address();
+  try {
+    for (const path of ["/", "/index.html", "/og.png", "/robots.txt", "/sitemap.xml", "/fonts/Manrope-variable.woff2"]) assert.equal(await get(port, path), 200, path);
+    for (const path of ["/package.json", "/README.md", "/data/models.json", "/scripts/serve.mjs", "/tests/helpers.mjs"]) assert.equal(await get(port, path), 404, path);
+  } finally {
+    server.close();
+  }
+});

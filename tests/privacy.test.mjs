@@ -19,8 +19,12 @@ test("CSP only allows same-origin fonts", () => {
   assert.match(csp, /font-src 'self'/);
 });
 
-test("the Site workflow deploys every file the page needs", () => {
+test("the Site workflow deploys exactly the files in scripts/site-files.mjs, which npm start serves", async () => {
+  const { SITE_FILES, SITE_DIRS } = await import("../scripts/site-files.mjs");
   const wf = readFileSync(new URL("../.github/workflows/site.yml", import.meta.url), "utf8");
-  for (const f of ["index.html", "model.html", "app.js", "render.js", "model.js", "data.js", "fonts.css", "site.css", "robots.txt", "sitemap.xml"]) assert.ok(wf.includes(f), f);
-  assert.match(wf, /cp -r fonts/);
+  const files = wf.match(/^\s*cp ((?:[\w.-]+ )+)_site\/$/m)[1].trim().split(" ");
+  const dirs = [...wf.matchAll(/^\s*cp -r ([\w.-]+) _site\/$/gm)].map(m => m[1]);
+  assert.deepEqual(files, SITE_FILES);
+  assert.deepEqual(dirs, SITE_DIRS);
+  for (const f of ["index.html", "model.html", "app.js", "render.js", "model.js", "data.js", "fonts.css", "site.css", "robots.txt", "sitemap.xml"]) assert.ok(SITE_FILES.includes(f), f);
 });

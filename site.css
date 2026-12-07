@@ -113,7 +113,7 @@ details.card[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)
 .more{font-size:var(--t-sm);color:var(--accent)}
 details[open] .more{display:none}
 .detail{padding:0 20px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px;font-size:var(--t-sm)}
-.detail h3{font:500 var(--t-xs)/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.detail h3,.detail .calc h2{font:500 var(--t-xs)/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .detail ul{margin:8px 0 0;padding-left:20px;display:grid;gap:12px;color:var(--muted)}
 .detail li,.detail p{max-width:62ch}
 .detail li b{color:var(--fg);font-weight:600}
@@ -178,6 +178,8 @@ a.model{display:inline-block;color:var(--fg);text-decoration:underline dotted co
 .model-page{gap:48px}
 .model-page h1{font-size:clamp(2.5rem,7vw,5rem)}
 main{display:grid;gap:48px;min-width:0}
+/* The board page's main keeps the page rhythm: its sections sit as far apart as the header, main and footer. */
+main.stack{grid-template-columns:minmax(0,1fr);gap:inherit}
 .mtop{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;border:1px solid var(--line);border-radius:var(--r-panel);background:var(--surface);padding:24px}
 .mscore{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;justify-items:start}
 .mscore .big{font:400 clamp(4rem,10vw,6rem)/1 var(--display);font-variant-numeric:tabular-nums}

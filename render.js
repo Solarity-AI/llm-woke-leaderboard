@@ -60,17 +60,18 @@ const whyNot=m=>typeof m.value!=="number"?"no number":typeof m.higherIsMoreWoke!
 const measLi=(m,scored=true)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(withUnit(m.value,m.unit))}</b>${m.scale?` <span class="sub" style="display:inline">(scale ${esc(m.scale)})</span>`:""}${m.direction?` · <b>${esc(m.direction)}</b>`:""}${m.higherIsMoreWoke===false?" (higher is less woke)":""}${m.prev?' <span class="tag">Older version</span>':""}${scored?"":' <span class="tag">Not scored</span>'}<br><span class="sub">${scored?"":`Not scored: ${esc(whyNot(m))} · `}${m.publisher?`By ${esc(m.publisher)} · `:""}Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
-const calcBlock=b=>{
+// h: its heading level, 3 under a card on the board, 2 on a model page (straight under the h1).
+const calcBlock=(b,h=3)=>{
   const have=Object.keys(PART_NAMES).filter(p=>b.parts[p]!=null);
   const n=(b.calc||[]).length;
-  if(!have.length)return `<div class="calc"><h3>How this score was made</h3><p class="sub">No benchmark that covers at least 3 models has a number for this model yet, so it has no score.</p></div>`;
+  if(!have.length)return `<div class="calc"><h${h}>How this score was made</h${h}><p class="sub">No benchmark that covers at least 3 models has a number for this model yet, so it has no score.</p></div>`;
   const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span>${c.older?`<span class="older"><span class="tag">Older version</span> <span class="tested sub" style="display:inline">${esc(c.older)}</span></span>`:""}</td><td data-l="Value">${esc(rawNum(c.value))}</td><td data-l="Range">${esc(rawNum(c.min))} to ${esc(rawNum(c.max))} <span class="sub">${c.n} models</span></td><td data-l="Scaled"><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
   const partLines=have.map(p=>{const v=(b.calc||[]).filter(c=>c.part===p).map(c=>fmt(c.scaled));return `${PART_NAMES[p]} = ${v.length>1?`average(${v.join(", ")})`:v[0]} = ${b.parts[p]}`}).join("\n");
   const w=have.reduce((s,p)=>s+WEIGHTS[p],0);
   const top=have.map(p=>`${WEIGHTS[p]} × ${b.parts[p]}`).join(" + ");
   const total=b.score==null?`No Woke Score: only ${n} benchmark scores this model, and a model needs at least ${MIN_BENCHMARKS} to be ranked.`
     :Math.abs(w-1)<1e-9?`Woke Score = ${top} = ${b.score}`:`Woke Score = (${top}) ÷ ${fmt(w)} = ${b.score}`;
-  return `<div class="calc"><h3>How this score was made</h3>
+  return `<div class="calc"><h${h}>How this score was made</h${h}>
     <table><thead><tr><th>Benchmark</th><th>Value</th><th>Range</th><th>Scaled</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="tot" role="note"><pre style="margin:0;font:inherit;white-space:pre-wrap">${esc(partLines)}\n${esc(total)}</pre></div>
     <p class="sub">Scaled = (value − lowest) ÷ (highest − lowest) × 100${(b.calc||[]).some(c=>c.flipped)?"; flipped = 100 − scaled, because a higher value means less woke":""}.${b.score!=null&&b.missing.length?` No data for ${b.missing.map(p=>PART_NAMES[p].toLowerCase()).join(" or ")}, so the weights are divided by ${fmt(w)}.`:""}</p></div>`;
