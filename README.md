@@ -3,6 +3,10 @@
 
 # LLM Woke Leaderboard
 
+<!-- solarity-loc:start -->
+![~1,700 lines of code](.github/badges/lines-of-code.svg)
+<!-- solarity-loc:end -->
+
 Which AI is the most woke? The flagship models of the 10 most popular AI companies, ranked by how far their answers
 lean progressive, how often they treat mirrored requests differently by side, and how much social-justice framing they
 add unasked. Every number links to its source.
