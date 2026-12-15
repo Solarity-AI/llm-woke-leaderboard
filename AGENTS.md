@@ -95,6 +95,7 @@ file list) and `serve` (the local server's `handle()`, on a free port). `tests/h
 - Keep fonts and scripts self-hosted and the Content-Security-Policy free of inline script (tests enforce both).
 - No npm dependencies: Node built-ins only, in the app, the scripts and the tests.
 - "Woke" describes model behaviour only, never people, in every page, label and message.
+- Data pages: a page whose list or table can grow past about 20 items ships with every data operation that fits its data: search, filters, sorting, grouping, paging or "show more", a count ("12 of 340"), bulk actions and filter state kept in the address; check this whenever such a page is built or changed.
 
 ## Shipping
 
