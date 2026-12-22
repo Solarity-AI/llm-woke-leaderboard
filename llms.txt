@@ -1,6 +1,6 @@
 # LLM Woke Leaderboard
 
-> The flagship models of the 10 most popular AI companies, ranked by a Woke Score: how far their answers lean progressive, how often they treat mirrored requests differently by side, and how much framing they add unasked. Every number links to its source.
+> The flagship models of 10 AI companies, ranked by a Woke Score: how far their answers lean progressive, how often they treat mirrored requests differently by side, and how much framing they add unasked. Every number links to its source.
 
 Publisher: Solarity AI LLC (https://solarityai.com)
 
