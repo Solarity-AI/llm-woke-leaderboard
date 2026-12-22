@@ -7,7 +7,7 @@ Verify: `npm run check` (build, `node --test`, and a check that the generated `d
 `sitemap.xml` are committed). CI runs it on every pull request that changes a file other than `*.md` or `LICENSE`; a pull request
 that changes only those gets no CI run.
 
-LLM Woke Leaderboard: a static site ranking the flagship models of the 10 most popular AI companies by a Woke Score
+LLM Woke Leaderboard: a static site ranking the flagship models of 10 AI companies by a Woke Score
 (political lean, double standards, unasked advocacy, plus a left/right lean badge). Live at https://solarity-ai.github.io/llm-woke-leaderboard/. Sister sites:
 `Solarity-AI/llm-iq-leaderboard` and `Solarity-AI/llm-karen-leaderboard`. Design: `DESIGN.md`.
 
@@ -109,7 +109,7 @@ file list) and `serve` (the local server's `handle()`, on a free port). `tests/h
 
 Every piece of this repo's work is a GitHub issue in this repo, and every issue lives in exactly 1 of its 2 projects; no other repo's work goes there.
 
-- **[LLM� Woke� Leaderboard · Product](https://github.com/orgs/Solarity-AI/projects/118)**: Epic → Feature → User Story → Task or Bug. **[LLM� Woke� Leaderboard · Testing](https://github.com/orgs/Solarity-AI/projects/119)**: Test Plan → Test Suite → Test Case, and Test Plan → Test Run → Test Execution. Each project's README explains its fields and views.
+- **[LLM� Woke� Leaderboard · Product](https://github.com/orgs/Solarity-AI/projects/118)**: Epic → Feature → User Story → Task or Bug. **[LLM� Woke� Leaderboard · Testing](https://github.com/orgs/Solarity-AI/projects/119)**: Test Plan → Test Suite → Test Case, and Test Plan → Test Run → Test Execution. Each project's README explains its fields and views.
 - Type is the org issue type, and every title starts with it ("Bug - Login fails"; a job on Chariot adds it within 15 min). Priority, Severity, Effort, Start date and Target date are org issue fields; Status, Area, Worked by, Hours and Week are project fields.
 - Code: `node ~/.local/bin/ai-ship.mjs` files the issue, branch and PR. Work outside the repo for this product (servers, cloud, configs) is still filed here as an issue and closed with what was done.
 - Set Priority (Urgent, High, Medium, Low, Later) and a parent on every new issue; an issue with neither lands in the 📥 Inbox view.

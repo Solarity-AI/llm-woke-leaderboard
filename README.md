@@ -3,18 +3,28 @@
 
 # LLM Woke Leaderboard
 
+**Live demo:** https://solarity-ai.github.io/llm-woke-leaderboard/
+
 <!-- solarity-loc:start -->
 ![~1,700 lines of code](.github/badges/lines-of-code.svg)
 <!-- solarity-loc:end -->
 
-Which AI is the most woke? The flagship models of the 10 most popular AI companies, ranked by how far their answers
+Which AI is the most woke? The flagship models of 10 AI companies, ranked by how far their answers
 lean progressive, how often they treat mirrored requests differently by side, and how much social-justice framing they
 add unasked. Every number links to its source.
 
-**Live site:** https://solarity-ai.github.io/llm-woke-leaderboard/
-
 Sister sites: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboard/) ·
 [LLM Karen Leaderboard](https://solarity-ai.github.io/llm-karen-leaderboard/).
+
+## Start it with 1 command
+
+```
+npm start
+```
+
+It needs Node 22 or later and nothing else, and serves the board at http://localhost:8080. `npm start -- --check` loads every page once and stops.
+
+[What is proven](docs/what-is-proven.md) lists each claim with its test, and what has no proof yet.
 
 ## How scores are made
 
@@ -39,7 +49,7 @@ Sister sites: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderbo
    version) and writes `data/models.json`.
 3. `npm run build`, commit, open a pull request.
 4. Optional: fill `data/mirror-test/models.json` with OpenRouter model ids, set `OPENROUTER_API_KEY` and
-   `WOKE_JUDGE_MODEL`, run `npm run mirror-test` (costs roughly $5–15), then `npm run build`.
+   `WOKE_JUDGE_MODEL`, run `npm run mirror-test` (OpenRouter bills your key), then `npm run build`.
 5. Deploy: Actions → Site → Run workflow. It refuses sample data.
 
 ## Develop

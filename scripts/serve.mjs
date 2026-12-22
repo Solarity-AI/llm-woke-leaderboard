@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Solarity AI LLC <https://solarityai.com>
 // SPDX-License-Identifier: LicenseRef-Solarity-AI-Use
 // Serves the site locally with exactly the files GitHub Pages serves (scripts/site-files.mjs), on this computer only.
-// Run: npm start
+// Run: npm start, or npm start -- --check to load it once and stop
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, relative, resolve, sep } from "node:path";
@@ -39,5 +39,6 @@ export async function handle(req, res) {
 // Listen only when run (npm start), not when a test imports handle().
 const self = fileURLToPath(import.meta.url).toLowerCase();
 if (process.argv[1] && resolve(process.argv[1]).toLowerCase() === self) {
-  createServer(handle).listen(port, "127.0.0.1", () => console.log(`LLM Woke Leaderboard running at http://localhost:${port}`));
+  if (process.argv.includes("--check")) await (await import("./start-check.mjs")).checkSite(createServer(handle));
+  else createServer(handle).listen(port, "127.0.0.1", () => console.log(`LLM Woke Leaderboard running at http://localhost:${port}`));
 }
